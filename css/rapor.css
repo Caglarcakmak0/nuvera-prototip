@@ -10,7 +10,7 @@
 .icerik a { display: grid; grid-template-columns: 1.6em 1fr; align-items: center; min-height: 44px; padding: 8px 12px 8px 0; font-size: 16px; line-height: 1.35; color: var(--muted); }
 .icerik a span { font-variant-numeric: tabular-nums; }
 .icerik a:hover, .icerik a[aria-current] { color: var(--ink); }
-.icerik a[aria-current] { font-weight: 600; box-shadow: inset 0 -2px 0 var(--p-accent); }
+.icerik a[aria-current] { font-weight: 600; box-shadow: inset 0 -2px 0 var(--hr-on); }
 .icerik li + li { border-top: 1px solid var(--line); }
 
 /* bölüm ritmi */
@@ -23,7 +23,8 @@
 .rapor h4 { font: 600 16px/1.4 var(--font-text); letter-spacing: 0; }
 .rapor h3 b, .uzak h4 b { font-weight: 400; font-variant-numeric: tabular-nums; color: var(--muted); margin-left: .25em; }
 
-/* kapak */
+/* kapak: gök mavisi büyük alan */
+.kapak { padding: 56px; border-radius: var(--r-lg); }
 .kapak h1 { font-size: clamp(38px, 2.9vw + 26px, 68px); line-height: 1.05; max-width: 13ch; }
 .kapak__not { margin-top: 24px; font-size: 20px; line-height: 1.5; }
 .kapak__alt { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px 48px; margin-top: 32px; }
@@ -157,7 +158,8 @@
   .icerik { position: sticky; top: calc(var(--nav) + 64px); align-self: start; }
 }
 @media (max-width: 1199px) {
-  .rapor { --atla: 52px; padding-top: calc(var(--nav) + var(--atla) + 40px); }
+  .rapor { --atla: 52px; padding-top: calc(var(--nav) + var(--atla) + 24px); }
+  .kapak { padding: 40px; }
   .icerik { position: fixed; z-index: 45; inset: var(--nav) 0 auto 0; background: var(--bg); border-bottom: 1px solid var(--line); }
   .icerik__ac { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; height: var(--atla); padding: 0 var(--gut); background: none; border: 0; font-size: 15px; text-align: left; cursor: pointer; }
   .icerik__ac span { color: var(--muted); }
@@ -189,9 +191,11 @@
   .rapor { --ara: 80px; }
   .giris { font-size: 17px; }
   .rapor h3 { font-size: 24px; }
+  .rapor { padding-top: calc(var(--nav) + var(--atla)); }
+  .kapak { margin-inline: calc(-1 * var(--gut)); padding: 32px var(--gut); border-radius: 0; }
   .kapak__not { font-size: 18px; margin-top: 16px; }
   .kapak dl { display: grid; gap: 0; width: 100%; }
-  .kapak dl div { display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--line); }
+  .kapak dl div { display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid color-mix(in oklab, var(--ink) 20%, transparent); }
   .kapak dt { font-size: 15px; } .kapak dd { margin: 0; }
   .kapak .yazdir { width: 100%; }
   .kapak + .parti { padding-top: 56px; }
@@ -226,6 +230,7 @@
   .rapor__duzen { display: block; }
   .rapor p, .rapor li, .rapor dd { font-size: 10.5pt; line-height: 1.5; }
   .rapor .cubuk li, .huy .cizgiler span { font-size: 10pt; }
+  .kapak { background: none; padding: 0; margin: 0; }
   .kapak h1 { font-size: 30pt; max-width: none; }
   .kapak__not { margin-top: 6pt; } .kapak__alt { margin-top: 10pt; }
   .parti { break-before: page; padding-top: 0; }

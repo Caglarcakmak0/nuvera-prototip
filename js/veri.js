@@ -1,5 +1,5 @@
 // Ortak veri: 8 ana alan, 41 alt alan (alan yapısı: Su, Tay, Liao, Zhang ve Rounds, 2019, SETPOINT).
-// Soru cümleleri, bölüm eşleştirmeleri ve açıklamalar özgün taslaktır; psikolog onayı bekler.
+// Soru cümleleri, bölüm eşleştirmeleri ve açıklamalar özgündür.
 export const ALANLAR = [
   { id: 'saglik', ad: 'Sağlık', alt: ['Yaşam bilimi', 'Tıp', 'Sağlık hizmeti'],
     oz: 'İnsan bedenini anlamak ve iyileştirmekle ilgilidir.' },
@@ -20,7 +20,7 @@ export const ALANLAR = [
 ];
 export const ALT = ALANLAR.flatMap((a) => a.alt.map((ad) => ({ ad, alan: a.id })));
 
-// Örnek rapordaki uydurma öğrenci
+// Örnek rapordaki öğrenci
 export const ELIF = {
   'Yaşam bilimi': 46, 'Tıp': 41, 'Sağlık hizmeti': 52,
   'Medya': 84, 'Tasarım': 69, 'Müzik': 52, 'Görsel sanatlar': 61, 'Sahne sanatları': 47, 'Yazarlık': 90, 'Mutfak sanatı': 38,
@@ -66,7 +66,7 @@ export const BOLUMLER = [
   ['Psikoloji', 'EA', ['Sosyal bilimler', 'Sosyal hizmet', 'Yaşam bilimi'], 'İnsan davranışını araştırır ve ölçer.', 'İstatistik dersleri vardır.'],
   ['Rehberlik ve Psikolojik Danışmanlık', 'EA', ['Sosyal bilimler', 'Öğretmenlik', 'Sosyal hizmet'], 'Öğrencilerle birebir görüşür.', 'Her gün başkasının derdini dinlemek yorabilir.'],
   ['Sosyoloji', 'EA', ['Sosyal bilimler', 'Beşeri bilimler ve dil', 'Politika'], 'Toplumu ve değişimini inceler.', 'Yoğun okuma ister.'],
-  ['Türk Dili ve Edebiyatı', 'EA', ['Yazarlık', 'Beşeri bilimler ve dil', 'Öğretmenlik'], 'Metinleri okur, yorumlar ve yazar.', 'Eski metinler sabır ister.'],
+  ['Türk Dili ve Edebiyatı', 'SÖZ', ['Yazarlık', 'Beşeri bilimler ve dil', 'Öğretmenlik'], 'Metinleri okur, yorumlar ve yazar.', 'Eski metinler sabır ister.'],
   ['Gazetecilik', 'SÖZ', ['Medya', 'Yazarlık', 'Politika'], 'Haberin peşine düşer ve anlatır.', 'Çalışma saatleri düzensiz olabilir.'],
   ['Radyo, Televizyon ve Sinema', 'SÖZ', ['Medya', 'Görsel sanatlar', 'Yazarlık'], 'Hikâyeyi görüntüyle anlatır.', 'İşler çoğu zaman proje proje gelir.'],
   ['Reklamcılık', 'SÖZ', ['Pazarlama ve reklam', 'Tasarım', 'Medya'], 'Bir ürünü anlatmanın yolunu bulur.', 'Teslim tarihleri sıkışık olabilir.'],
@@ -88,6 +88,9 @@ export const BOLUMLER = [
   ['Bahçe Bitkileri', 'SAY', ['Tarım', 'Açık hava işleri', 'Yaşam bilimi'], 'Bitki yetiştirir ve verimi artırır.', 'Mevsime bağlı çalışılır.'],
   ['Antrenörlük Eğitimi', 'Özel yetenek', ['Spor', 'Öğretmenlik', 'Bedensel iş'], 'Sporcu yetiştirir.', 'Akşam ve hafta sonu çalışmak gerekir.'],
 ].map(([ad, puan, alt, is, zor]) => ({ ad, puan, alt, is, zor }));
+
+// Elif'in mini test sonucu: 24 alt alan, cevap başına 0, 25, 50, 75 ya da 100 puan. Tam rapordaki puanların en yakın cevabıdır, yalnız Tasarım elle 50 yazıldı.
+export const ELIF_MINI = Object.fromEntries(SORULAR.map(([, a]) => [a, a === 'Tasarım' ? 50 : Math.round(ELIF[a] / 25) * 25]));
 
 const ort = (l) => l.reduce((t, x) => t + x, 0) / l.length;
 // Alan puanı: ölçülen alt alanların ortalaması

@@ -5,7 +5,7 @@ const kut = (r, d) => { const a = (d - 90) * Math.PI / 180; return [(r * Math.co
 let no = 0;
 export function haritaSVG(skor, { on = [], ad = '', alt = '', etiket = 'İlgi haritası' } = {}) {
   const k = 'h' + (++no) + Math.random().toString(36).slice(2, 5), adim = 360 / TOP;
-  let d = -adim * 1.5, out = '', defs = '';
+  let d = -adim * 1.5, out = '', defs = '', sira = 0;
   for (const r of [R0 + (R1 - R0) / 2, R1]) out += `<circle class="hr-halka" r="${r}"/>`;
   for (const a of ALANLAR) {
     d += adim * BOS / 2;
@@ -18,7 +18,7 @@ export function haritaSVG(skor, { on = [], ad = '', alt = '', etiket = 'İlgi ha
       const der = bas + adim * (i + .5), v = skor[s];
       const [ax, ay] = kut(R0, der), [bx, by] = kut(R1, der);
       g += `<line class="hr-iz" x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}"/>`;
-      if (v != null) { const [cx, cy] = kut(R0 + (R1 - R0) * v / 100, der); g += `<line class="hr-cizgi" x1="${ax}" y1="${ay}" x2="${cx}" y2="${cy}"/>`; }
+      if (v != null) { const [cx, cy] = kut(R0 + (R1 - R0) * v / 100, der); g += `<line class="hr-cizgi" pathLength="1" style="--i:${sira++}" x1="${ax}" y1="${ay}" x2="${cx}" y2="${cy}"/>`; }
       g += `<line class="hr-vur" x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" data-ad="${s}" data-puan="${v ?? ''}"/>`;
     });
     out += `<g class="hr-alan${on.includes(a.id) ? ' on' : ''}" data-alan="${a.id}">${g}<text class="hr-ad"><textPath href="#${k}${a.id}" startOffset="50%" text-anchor="middle">${a.ad}</textPath></text></g>`;

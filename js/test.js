@@ -10,6 +10,8 @@ const liste = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} 
 
 let kisi = { ad: '', sinif: '', kendim: false }, cevap = Array(N).fill(null), onceki = null;
 let ekran = 'basla', sira = 0, zaman = 0, acilis = 0;
+// acildi: bu cevapların sonucu bir kez açıldı mı. yazdirilan: yazdırılan sonucun cevapları.
+let acildi = false, yazdirilan = '';
 
 /* ---------- ekranlar ve tarayıcının geri tuşu ---------- */
 function goster(ad) {
@@ -17,35 +19,48 @@ function goster(ad) {
   ekran = ad;
   document.body.dataset.ekran = ad;
   $$('[data-ekran-adi]').forEach((e) => { e.hidden = e.dataset.ekranAdi !== ad; });
-  if (ad !== 'sonuc') document.title = 'Nüvera mini test: 24 soruluk ilgi testi';
-  ({ hazir: hazirCiz, soru: soruCiz, kontrol: kontrolCiz, sonuc: sonucCiz })[ad]?.();
+  if (ad !== 'sonuc') document.title = 'Mini test: 24 soruluk ilgi testi | Nüvera';
+  ({ hazir: hazirCiz, soru: soruCiz, kontrol: kontrolCiz, devir: devirCiz, sonuc: sonucCiz })[ad]?.();
   scrollTo(0, 0);
   $(`[data-ekran-adi="${ad}"] h1`)?.focus({ preventScroll: true });
 }
 // onc: bu kayda hangi ekrandan gelindi. Sayfadaki Geri düğmesi bununla tarayıcının geri tuşuyla aynı yere gider.
 function git(ad, i = 0) { const onc = `${ekran}${sira}`; sira = i; history.pushState({ ekran: ad, i, onc }, ''); goster(ad); }
 function geriGit(ad, i = 0) { if (history.state?.onc === `${ad}${i}`) history.back(); else git(ad, i); }
-const bitis = () => (tekrar().adet >= N - 2 ? 'kontrol' : 'sonuc');
+// Velisi izin verdiyse son cevaptan sonra önce ekranı paylaşma adımı gelir.
+const bitis = () => (tekrar().adet >= N - 2 ? 'kontrol' : kisi.kendim ? 'sonuc' : 'devir');
 const izinli = () => !!kisi.sinif;
 addEventListener('popstate', (e) => {
   let { ekran: ad = 'basla', i = 0 } = e.state ?? {};
   if (!izinli()) ad = 'basla';
   if (ad === 'sonuc' && onceki && cevap.every((c) => c == null)) oncekiniAc();
-  if (ad === 'sonuc' || ad === 'kontrol') {
-    if (cevap.includes(null)) { ad = 'soru'; i = cevap.indexOf(null); } else ad = bitis();
+  if (ad === 'devir' || ad === 'sonuc' || ad === 'kontrol') {
+    if (cevap.includes(null)) { ad = 'soru'; i = cevap.indexOf(null); }
+    else { ad = bitis(); if (ad === 'devir' && acildi) ad = 'sonuc'; }
   }
   if (ad === 'soru' && i > 0 && cevap[i - 1] == null) ad = 'hazir';
   sira = i; goster(ad);
 });
 history.replaceState({ ekran: 'basla', i: 0 }, '');
-addEventListener('beforeunload', (e) => { if (!['sonuc', 'kontrol'].includes(ekran) && cevap.some((c) => c != null)) e.preventDefault(); });
+// Yazdırılmamış sonuç ya da yarım kalan cevaplar varken sayfadan çıkılırsa tarayıcı uyarır.
+const yazdirilmadi = (l) => l.join() !== yazdirilan;
+addEventListener('beforeunload', (e) => {
+  if (ekran === 'kontrol') return;
+  const kayip = ekran === 'sonuc' ? yazdirilmadi(cevap) : cevap.some((c) => c != null) || (onceki && yazdirilmadi(onceki.cevap));
+  if (kayip) e.preventDefault();
+});
+addEventListener('beforeprint', () => { if (ekran === 'sonuc') yazdirilan = cevap.join(); });
 
 /* ---------- 1: başlangıç ve izin ---------- */
 const form = $('#basla-form'), durum = $('[data-durum]');
 const hata = (id, acik) => { $(id).hidden = !acik; };
 function sinifHatasi() { const h = !form.sinif.value; form.sinif.toggleAttribute('aria-invalid', false); if (h) form.sinif.setAttribute('aria-invalid', 'true'); hata('#sinif-hata', h); return h; }
+// 8, 9 ve 10. sınıf öğrencisi testi veli izni olmadan açamaz
+const KIM_BOS = $('#kim-hata').textContent, KIM_YAS = '8, 9 ve 10. sınıf öğrencileri mini testi veli izniyle çözer. Bu sayfayı velinle birlikte aç, izin seçeneğini velin işaretlesin.';
+const yasUyusmuyor = () => form.kim.value === 'kendim' && ['8', '9', '10'].includes(form.sinif.value);
 function kimHatasi() {
-  const h = !form.kim.value;
+  const h = !form.kim.value || yasUyusmuyor();
+  $('#kim-hata').textContent = yasUyusmuyor() ? KIM_YAS : KIM_BOS;
   $('.kim').toggleAttribute('data-hatali', h);
   form.kim.forEach((r) => (h ? r.setAttribute('aria-invalid', 'true') : r.removeAttribute('aria-invalid')));
   hata('#kim-hata', h); return h;
@@ -56,7 +71,7 @@ form.addEventListener('submit', (e) => {
   e.preventDefault(); denendi = true;
   const h1 = sinifHatasi(), h2 = kimHatasi();
   if (h1 || h2) {
-    durum.textContent = h1 && h2 ? 'İki alanı doldurmanız gerekiyor.' : 'Bir alanı doldurmanız gerekiyor.';
+    durum.textContent = yasUyusmuyor() ? 'Bu sınıf için veli izni gerekiyor.' : h1 && h2 ? 'İki alanı doldurmanız gerekiyor.' : 'Bir alanı doldurmanız gerekiyor.';
     (h1 ? form.sinif : form.kim[0]).focus();
     return;
   }
@@ -97,6 +112,7 @@ function ilerle() {
   git(bitis());
 }
 function cevapla(c, gec) {
+  if (cevap[sira] !== c) acildi = false;
   cevap[sira] = c; isaretle(c);
   clearTimeout(zaman); zaman = 0;
   if (gec) zaman = setTimeout(ilerle, BEKLE); else ileri.hidden = false;
@@ -116,7 +132,7 @@ document.addEventListener('keydown', (e) => {
   cevapla(c, false); dugme[c].focus();
 });
 // Yeniden çözmeden önceki sonuç, o testi çözen kişinin adı ve sınıfıyla birlikte geri gelir.
-function oncekiniAc() { ({ cevap, kisi } = onceki); onceki = null; }
+function oncekiniAc() { ({ cevap, kisi } = onceki); onceki = null; acildi = true; }
 function tekrar() {
   const say = CEVAPLAR.map((_, i) => cevap.filter((c) => c === i).length), adet = Math.max(...say);
   return { say, adet, hangi: say.indexOf(adet) };
@@ -125,11 +141,20 @@ function tekrar() {
 /* ---------- 4: harita çizilemeyen durum ---------- */
 function kontrolCiz() {
   const { adet, hangi } = tekrar();
-  $('[data-kontrol]').textContent = `${adet === N ? `${N} sorunun hepsine` : `${N} sorunun ${adet} tanesine`} “${CEVAPLAR[hangi]}” cevabını verdin. Cevaplar bu kadar benzer olunca neyi daha çok istediğini göremiyoruz.`;
+  $('[data-kontrol]').textContent = `${adet === N ? `${N} sorunun hepsine` : `${N} sorunun ${adet} tanesine`} “${CEVAPLAR[hangi]}” cevabını verdin. Cevaplar bu kadar benzer olunca neyi daha çok istediğin anlaşılmıyor.`;
 }
 
-/* ---------- 5: sonuç ---------- */
-// İki alan birlikte yükseldiğinde ne düşündürür. Anahtar ALANLAR sırasındadır. Taslaktır, psikolog onayı bekler.
+/* ---------- 5: ekranı paylaşma ---------- */
+function devirCiz() { acilis = performance.now(); }
+// Devir kaydı sonuçla yer değiştirir: sonuçtan geri gidince son soruya dönülür.
+function sonucuAc() {
+  if (performance.now() - acilis <= KORU) return;
+  history.replaceState({ ...history.state, ekran: 'sonuc' }, '');
+  goster('sonuc');
+}
+
+/* ---------- 6: sonuç ---------- */
+// İki alan birlikte yükseldiğinde ne düşündürür. Anahtar ALANLAR sırasındadır.
 const CIFT = {
   'saglik-yaratici': ['sağlık bilgisini anlatma ve gösterme isteğine', 'Tıbbi çizim ve sağlık yayıncılığı'],
   'saglik-teknoloji': ['insan bedenini ölçerek ve hesaplayarak anlama isteğine', 'Biyomedikal mühendisliği ve laboratuvar araştırması'],
@@ -173,7 +198,7 @@ const EV = {
 };
 const TUR = { EA: 'Eşit ağırlık puanı', 'SÖZ': 'Sözel puan', SAY: 'Sayısal puan', 'Özel yetenek': 'Özel yetenek sınavı' };
 const SINIF = {
-  8: ['Bölüm seçmek için erken. Bu listeyi karar olarak değil, merak listesi olarak okuyun.', 'Bölüm seçmek için erken. Bu listeyi karar olarak değil, merak listesi olarak oku.'],
+  8: ['Bölüm seçmek için henüz erken. Bu listeyi merak edilecek bölümler olarak okuyun.', 'Bölüm seçmek için henüz erken. Bu listeyi merak edilecek bölümler olarak oku.'],
   9: ['Alan seçimi konuşulurken puan türlerine birlikte bakın.', 'Alan seçimini düşünürken puan türlerine de bak.'],
   11: ['Merak ettiğiniz bölümün ders planını üniversitenin sitesinden birlikte açıp okuyun.', 'Merak ettiğin bölümün ders planını üniversitenin sitesinden açıp oku.'],
 };
@@ -209,7 +234,7 @@ function ozet(s) {
     out.push(`<p>${say[0] + say[1] > N / 2 ? `Buradaki işlerin çoğu ${d('ona', 'sana')} çekici gelmedi. Mini test her alana yalnızca üç soruyla baktığı için bu, ilgi olmadığını göstermez.`
       : say[3] + say[4] > N / 2 ? `${d(`${O} işlerin çoğuna sıcak baktı.`, 'İşlerin çoğuna sıcak baktın.')} Bu kadar geniş bir istek varken karar için acele etmek gerekmez.`
       : say[2] >= N / 2 ? `${d(`${O} işlerin çoğunda kararsız kaldı.`, 'İşlerin çoğunda kararsız kaldın.')} Bunun nedeni o işleri henüz hiç denememiş olmak olabilir.`
-      : `${d(`${O} her alanda bazı işleri istedi, bazılarını istemedi.`, 'Her alanda bazı işleri istedin, bazılarını istemedin.')} Bu yüzden alan adlarından çok aşağıdaki tek tek işlere bakmak daha çok işe yarar.`}</p>`);
+      : `${d(`${O} bazı işleri istedi, bazılarını istemedi.`, 'Bazı işleri istedin, bazılarını istemedin.')} Bu yüzden alan adları yerine işlere tek tek bakmak daha çok işe yarar.`}</p>`);
     if (enUst.length <= 6) out.push(`<h2>Öne çıkan işler</h2><p>En yüksek puanı ${liste(enUst.map((x) => x.ad))} aldı.</p>`);
     return out.join('');
   }
@@ -217,12 +242,12 @@ function ozet(s) {
   out.push(`<p class="t-lead">${d(`${O} en çok ${alanlar(bir)}ndaki işleri istedi.`, `En çok ${alanlar(bir)}ndaki işleri istedin.`)}</p>`);
   if (bir.length === 1) {
     const [a] = bir, i = ic(a), fark = i[0][1] - i.at(-1)[1], tepe = i.filter((x) => x[1] === i[0][1]);
-    out.push(`<p>${a.ad} alanı ${ust} puan aldı. ${a.oz} ${tepe.length === i.length ? `Sorulan üç alt alanı da ${i[0][1]} puan aldı.` : `İçinde en yüksek puanı ${liste(tepe.map((x) => x[0]))} aldı.`}${fark >= 50 ? ` Alanın içi eşit değil: ${puanli(i)} puan aldı. Alanın adından çok bu puanlara ${d('bakın', 'bak')}.` : ''}</p>`);
+    out.push(`<p>${a.ad} alanı ${ust} puan aldı. ${a.oz} ${tepe.length === i.length ? `Sorulan üç alt alanı da ${i[0][1]} puan aldı.` : `İçinde en yüksek puanı ${liste(tepe.map((x) => x[0]))} aldı.`}${fark >= 50 ? ` Alanın içi eşit değil. ${puanli(i)} puan aldı. Alanın adından çok bu puanlara ${d('bakın', 'bak')}.` : ''}</p>`);
   } else if (bir.length === 2) {
     out.push(`<p>İki alan da ${ust} puan aldı. ${bir.map((a) => `${a.ad} alanı ${a.oz.charAt(0).toLocaleLowerCase('tr')}${a.oz.slice(1)}`).join(' ')}</p>`);
   } else out.push(`<p>Bu ${SAYI[bir.length]} alan ${ust} puanla ilk sırayı paylaştı. Aralarında bir sıralama yapmak doğru olmaz.</p>`);
   if (ust < 50) out.push(`<p>${bir.length > 1 ? 'Bu alanlar ilk sırada olsa da puanları' : 'Bu alan ilk sırada olsa da puanı'} 50’nin altında kaldı. Mini testteki işlerin çoğu ${d('ona', 'sana')} çekici gelmemiş olabilir. Bu, ilgi olmadığını göstermez, çünkü mini test ${ALT.length} alt alanın yalnızca ${N} tanesine bakar.</p>`);
-  else if (ust < 67) out.push('<p>Bu puan ortaya yakın olduğu için güçlü bir tercihi değil, hafif bir eğilimi gösterir.</p>');
+  else if (ust < 67) out.push('<p>Bu puan ortaya yakın olduğu için yalnızca hafif bir eğilim gösterir.</p>');
   // ikinci alan ve ikisinin birlikteliği
   let cift = bir.length === 2 ? bir : null;
   if (bir.length === 1) {
@@ -235,14 +260,14 @@ function ozet(s) {
   }
   if (cift && cift[1].puan > 50) {
     const [istek, ornek] = CIFT[ALANLAR.filter((a) => cift.some((c) => c.id === a.id)).map((a) => a.id).join('-')];
-    out.push(`<h2>${adlar(cift)} birlikte ne düşündürüyor?</h2><p>Bu iki alanın birlikte yükselmesi ${istek} işaret edebilir. ${ornek} bu iki alana da yakındır. Bunu bir karar olarak değil, araştırmaya başlanacak bir yer olarak ${d('okuyun', 'oku')}.</p>`);
+    out.push(`<h2>${adlar(cift)} birlikte ne gösteriyor?</h2><p>Bu iki alanın birlikte yükselmesi ${istek} işaret edebilir. ${ornek} bu iki alana da yakındır. Bunu karar ${d('saymayın, araştırmaya buradan başlayın', 'sayma, araştırmaya buradan başla')}.</p>`);
   }
   // en düşük alan
-  out.push(`<h2>En az istenen alan</h2><p>${son.length === 1 ? `En düşük puanı ${dip} ile ${son[0].ad} alanı aldı.` : `En düşük puanı ${dip} ile ${alanlar(son)} paylaştı.`} ${dip >= 50 ? `Bu puan bile ortanın altına inmedi, yani ${d(`${O} hiçbir alana uzak durmadı`, 'hiçbir alana uzak durmadın')}.` : 'Düşük puan bir eksiği değil, bu işleri şimdilik daha az istediğini gösterir.'}</p>`);
+  out.push(`<h2>En az istenen alan</h2><p>${son.length === 1 ? `En düşük puanı ${dip} ile ${son[0].ad} alanı aldı.` : `En düşük puanı ${dip} ile ${alanlar(son)} paylaştı.`} ${dip >= 50 ? `Bu puan bile ortanın altına inmedi, yani ${d(`${O} hiçbir alana uzak durmadı`, 'hiçbir alana uzak durmadın')}.` : 'Düşük puan eksiklik sayılmaz, yalnızca bugünkü isteği gösterir.'}</p>`);
   // geride kalan bir alanın içindeki yüksek iş
   const onde = new Set([...bir, ...(bir.length === 1 ? iki : [])].map((a) => a.id));
   const tekil = alt.filter((x) => x.puan >= 75 && !onde.has(x.alan) && p.find((a) => a.id === x.alan).puan <= 50).slice(0, 3);
-  if (tekil.length) out.push(`<h2>Gözden kaçmasın</h2><p>${puanli(tekil.map((x) => [x.ad, x.puan]))} puan aldı, oysa ${tekil.length > 1 ? 'bulundukları alanlar' : 'bulunduğu alan'} geride kaldı. Böyle tek başına yükselen bir istek bir hobiyi ya da henüz denenmemiş bir ilgiyi gösterebilir.</p>`);
+  if (tekil.length) out.push(`<h2>Gözden kaçmasın</h2><p>${puanli(tekil.map((x) => [x.ad, x.puan]))} puan aldı, oysa ${tekil.length === 1 ? 'bulunduğu alan' : new Set(tekil.map((x) => x.alan)).size > 1 ? 'bulundukları alanlar' : 'bulundukları alan'} geride kaldı. Böyle tek başına yükselen bir istek bir hobiyi ya da henüz denenmemiş bir ilgiyi gösterebilir.</p>`);
   return out.join('');
 }
 
@@ -264,6 +289,7 @@ const satir = (ad, alt, v, on) => `<li${on ? ' class="on"' : ''}><strong>${ad}</
 const parca = (id, h, giris, ic) => `<section class="bolum" aria-labelledby="${id}"><div class="bolum__bas"><h2 id="${id}">${h}</h2>${giris}</div><div class="bolum__ic">${ic}</div></section>`;
 
 function sonucCiz() {
+  acildi = true;
   const s = coz(), { skor, p, bir, duz, alt } = s, sen = kisi.kendim, d = (o, b) => (sen ? b : o);
   const ad = kacis(kisi.ad), sinif = kisi.sinif === 'Mezun' ? 'Mezun' : `${kisi.sinif}. sınıf`;
   const on = duz ? [] : bir.map((a) => a.id), { say } = tekrar();
@@ -271,7 +297,7 @@ function sonucCiz() {
   const kararsiz = say[2], zayif = ilk.filter((b) => b.uyum < 50).length;
   const disi = BOLUMLER.filter((b) => !hepsi.some((h) => h.ad === b.ad)).map((b) => b.ad);
   const tarih = new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
-  const turuncu = on.length ? `Turuncu çizgiler en yüksek puanlı ${on.length > 1 ? 'alanları' : 'alanı'} gösterir.` : 'Belirgin bir tepe olmadığı için hiçbir alanı işaretlemedik.';
+  const renkNotu = on.length ? `Vurgulanan çizgiler en yüksek puanlı ${on.length > 1 ? 'alanları' : 'alanı'} gösterir.` : 'Öne çıkan bir alan olmadığı için hiçbirini işaretlemedik.';
 
   $('[data-ekran-adi="sonuc"]').innerHTML = `
     <div class="sonuc__ust">
@@ -282,15 +308,15 @@ function sonucCiz() {
       <div class="sonuc__harita" data-harita>${haritaSVG(skor, { on, ad, alt: ad ? sinif : '', etiket: `İlgi haritası. ${p.map((a) => `${a.ad} ${a.puan}`).join(', ')}.` })}</div>
       <div class="sonuc__ozet">${ozet(s)}</div>
     </div>
-    ${parca('alan-h', 'Sekiz alanın puanı', `<p>Haritadaki her çizgi bir alt alandır ve uzadıkça istek artar. Soluk çizgiler mini testte sorulmayan alt alanlardır. Bir alanın puanı, sorulan alt alanlarının ortalamasıdır.</p><p>${turuncu}</p>`,
+    ${parca('alan-h', 'Sekiz alanın puanı', `<p>Haritadaki her çizgi bir alt alandır ve uzadıkça ilgi artar. Soluk çizgiler mini testte sorulmayan alt alanlardır. Bir alanın puanı, sorulan alt alanlarının ortalamasıdır.</p><p>${renkNotu}</p>`,
       `<ul class="puanlar" style="--satir:4">${p.map((a) => satir(a.ad, a.oz, a.puan, on.includes(a.id))).join('')}</ul>`)}
-    ${parca('alt-h', `Sorulan ${N} alt alan`, `<p>Her alt alana bir soruyla baktık. Alt alanın altında o soruyu ${d('görürsünüz', 'görürsün')}.</p>
+    ${parca('alt-h', `Sorulan ${N} alt alan`, `<p>Her alt alanı tek soruyla ölçtük. O soru alt alanın adıyla birlikte yazıyor.</p>
       <table class="dagilim"><caption class="sr-only">Cevapların puanı ve kaç kez seçildiği</caption><thead><tr><th scope="col">Cevap</th><th scope="col">Puan</th><th scope="col">Kaç kez</th></tr></thead><tbody>${CEVAPLAR.map((c, i) => `<tr><td>${c}</td><td>${i * 25}</td><td>${say[i]}</td></tr>`).reverse().join('')}</tbody></table>
-      ${kararsiz >= 8 ? `<p>“Kararsızım” cevabı ${kararsiz} kez seçildi. Bunun nedeni o işi hiç görmemiş olmak olabilir.</p>` : ''}`,
+      ${kararsiz >= 8 ? `<p>“Kararsızım” cevabı ${kararsiz} kez seçildi. Bunun nedeni o işleri henüz tanımamak olabilir.</p>` : ''}`,
       `<ul class="puanlar" style="--satir:${N / 2}">${alt.map((x) => satir(x.ad, x.soru, x.puan, on.includes(x.alan))).join('')}</ul>`)}
-    ${parca('bolum-h', 'En yakın beş bölüm', `<p>Mini test, listemizdeki ${BOLUMLER.length} bölümün ${hepsi.length} tanesini karşılaştırır.${disi.length ? ` Ötekiler için yeterince soru sormadık, onlar bu listede hiç çıkmaz: ${disi.join(', ')}.` : ''}</p>
-      <p>Uyumu, bölümle ilgili iki ya da üç cevabın ortalamasından çıkarıyoruz. Bu kadar az cevaba kesin bir sayı yazmak doğru olmaz, bu yüzden yüksek, orta ya da düşük diyoruz. Aynı düzeydeki bölümlerin sırasını da kesin ${d('saymayın', 'sayma')}.</p>
-      ${zayif ? `<p>${zayif === ilk.length ? 'Beş bölümün de uyumu düşük çıktı. Bu listeyi' : `Listedeki ${zayif === 1 ? 'bir' : SAYI[zayif]} bölümün uyumu düşük çıktı. ${zayif === 1 ? 'Onu' : 'Onları'}`} öneri olarak değil, yalnızca sıralamanın devamı olarak ${d('okuyun', 'oku')}.</p>` : ''}
+    ${parca('bolum-h', 'En yakın beş bölüm', `<p>Mini test, listemizdeki ${BOLUMLER.length} bölümün ${hepsi.length} tanesini karşılaştırır.${disi.length ? ` Yeterince soru sormadığımız bölümleri listeye almadık: ${disi.join(', ')}.` : ''}</p>
+      <p>Uyum, bölümle ilgili iki ya da üç cevabın ortalamasıdır. Bu kadar az cevap kesin bir sayı vermez, bu yüzden yüksek, orta ya da düşük yazıyoruz. Aynı düzeydeki bölümlerin sırasını da kesin ${d('saymayın', 'sayma')}.</p>
+      ${zayif ? `<p>${zayif === ilk.length ? 'Beş bölümün de uyumu düşük çıktı. Bu listeyi' : `Listedeki ${zayif === 1 ? 'bir' : SAYI[zayif]} bölümün uyumu düşük çıktı. ${zayif === 1 ? 'Onu' : 'Onları'}`} öneri ${d('saymayın', 'sayma')}.</p>` : ''}
       <p>Uyum, bir bölümü kazanma olasılığını göstermez. ${SINIF[kisi.sinif][sen ? 1 : 0]}</p>`,
       `<ol class="yakin">${ilk.map((b) => `<li><h3>${b.ad}</h3><p class="yakin__uyum"><b>${duzey(b.uyum)}</b>uyum</p><p class="yakin__tur"><span>${TUR[b.puan] ?? b.puan}</span><span>${b.alt.filter((x) => skor[x] != null).length} cevaba dayanıyor</span></p>
         <p class="yakin__neden">${neden(b, skor)}</p><dl><div><dt>İşin kendisi</dt><dd>${b.is}</dd></div><div><dt>Zorlayabilecek yanı</dt><dd>${b.zor}</dd></div></dl></li>`).join('')}</ol>
@@ -298,9 +324,9 @@ function sonucCiz() {
     ${parca('konus-h', d('Evde konuşmak için üç soru', 'Üzerine düşünmek için üç soru'), `<p>${d('Üç soruyu aynı akşam sormayın, uygun bir anı bekleyin. Cevabı düzeltmeden sonuna kadar dinleyin.', 'Bu soruları kendin cevaplayabilir ya da ailenle konuşabilirsin.')}</p>`,
       `<ul class="konus">${p.slice(0, 3).map((a) => `<li><h3>${a.ad} alanı için</h3><p class="de">“${EV[a.id][0]}”</p><p>${EV[a.id][1]}</p></li>`).join('')}</ul>`)}
     ${parca('sinir-h', 'Bu sonuç neyi söylemez?', '',
-      `<ul class="sinir"><li>Mini test ${ALT.length} alt alanın ${N} tanesine bakar. Kalan ${ALT.length - N} alt alan bu sonuçta yer almaz.</li><li>Her alt alan tek soruyla ölçüldü. Bir cevap değişirse o puan da değişir.</li><li>Test isteği ölçer. Yeteneği, sınav puanını ve bir bölümü kazanma olasılığını göstermez.</li><li>Bu bir taslaktır. Türkiye’deki öğrencilerle doğrulama çalışması henüz yapılmadı.</li></ul>
+      `<ul class="sinir"><li>Mini test ${ALT.length} alt alanın ${N} tanesine bakar. Kalan ${ALT.length - N} alt alan bu sonuçta yer almaz.</li><li>Her alt alan tek soruyla ölçüldü. Bir cevap değişirse o puan da değişir.</li><li>Test ilgiyi ölçer. Yeteneği, sınav puanını ve bir bölümü kazanma olasılığını göstermez.</li><li>Soruları biz yazdık. Türkiye’deki lise öğrencileriyle doğrulama çalışması yapılmadı.</li></ul>
       <p class="sakla-not ekran-only">${d('Sayfayı kapattığınızda sonuç silinir. Saklamak isterseniz yazdırın ya da PDF olarak kaydedin.', 'Sayfayı kapattığında sonuç silinir. Saklamak istersen yazdır ya da PDF olarak kaydet.')}</p>
-      <div class="sakla"><button class="btn btn--primary" type="button" data-git="yazdir">Yazdır</button><button class="btn btn--secondary" type="button" data-git="yeniden">Yeniden çöz</button><a class="link" href="rapor.html" target="_blank" rel="noopener">Örnek tam raporu aç<span class="sr-only"> (yeni sekmede açılır)</span></a></div>`)}`;
+      <div class="sakla"><button class="btn btn--primary" type="button" data-git="yazdir">Yazdır</button><button class="btn btn--secondary" type="button" data-git="yeniden">Yeniden çöz</button><a class="link" href="rapor.html" target="_blank" rel="noopener">Örnek raporu aç<span class="sr-only"> (yeni sekmede açılır)</span></a></div>`)}`;
   document.title = kisi.ad ? `${kisi.ad} için mini test sonucu` : 'Mini test sonucu';
   haritaBagla($('[data-harita]'));
   adiSigdir();
@@ -321,9 +347,10 @@ document.addEventListener('click', (e) => {
     basla: () => git('basla'),
     geri: () => (sira > 0 ? geriGit('soru', sira - 1) : geriGit('hazir')),
     ileri: ilerle,
-    bastan: () => { cevap = Array(N).fill(null); git('soru', 0); },
-    yeniden: () => { onceki = { cevap, kisi }; cevap = Array(N).fill(null); git('hazir'); },
+    bastan: () => { cevap = Array(N).fill(null); acildi = false; git('soru', 0); },
+    yeniden: () => { onceki = { cevap, kisi }; cevap = Array(N).fill(null); acildi = false; git('hazir'); },
+    ac: sonucuAc,
     onceki: () => { oncekiniAc(); git('sonuc'); },
-    yazdir: () => print(),
+    yazdir: () => { yazdirilan = cevap.join(); print(); },
   })[ne]?.();
 });
