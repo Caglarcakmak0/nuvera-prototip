@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="tr" data-type="software" data-radius="soft" data-buttons="pill" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YKS puan hesaplama: yaklaşık puan ve başarı sırası | Nüvera</title>
+<meta name="description" content="TYT, AYT ve YDT netlerinden yaklaşık yerleştirme puanını ve 2026 sonuçlarına göre başarı sırasını hesaplayın.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Netlerden yaklaşık puan ve sıra">
+<meta property="og:description" content="TYT, AYT ve YDT netlerinden yaklaşık yerleştirme puanını ve 2026 sonuçlarına göre başarı sırasını hesaplayın.">
+<meta property="og:image" content="https://caglarcakmak0.github.io/nuvera-prototip/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #ffffff; --p-surface: #e4f0e9; --p-ink: #12282e; --p-muted: #455f5d;
+  --p-accent: #125949; --p-accent-ink: #ffffff; --p-action: #125949; --p-action-ink: #ffffff;
+  --p-inv-bg: #125949; --p-inv-surface: #1f6555; --p-inv-ink: #ffffff; --p-inv-muted: #cfe3da;
+  --p-inv-accent: #bdf2d2; --p-inv-accent-ink: #12282e; --p-inv-action: #bdf2d2; --p-inv-action-ink: #12282e;
+  --font-display: "Urbanist", system-ui, sans-serif;
+  --font-text: "Urbanist", system-ui, sans-serif;
+  --display-weight: 500; --display-tracking: -0.03em; --display-tracking-xl: -0.04em;
+}
+</style>
+<link rel="stylesheet" href="css/nuvera.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<link rel="stylesheet" href="css/sayfa.css">
+</head>
+<body>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">İçeriğe geç</a>
+    <a class="nav__logo" href="index.html">Nüvera</a>
+    <nav class="nav__links" aria-label="Ana menü">
+      <div class="nav__item"><a class="nav__link" href="index.html#biz">Biz kimiz</a></div>
+      <div class="nav__item"><a class="nav__link" href="bolumler.html" aria-current="page">Bölümler</a></div>
+      <div class="nav__item"><a class="nav__link" href="okullar.html">Okullar</a></div>
+      <div class="nav__item"><a class="nav__link" href="ucretler.html">Ücretler</a></div>
+      <div class="nav__item"><a class="nav__link" href="iletisim.html">İletişim</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="test.html">Mini testi dene</a></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menü"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+<main id="top">
+  <div class="bas zemin-gok bas--kisa"><div class="wrap">
+    <nav class="arac" aria-label="Bölüm sayfaları"><a href="bolumler.html">Bütün bölümler</a><a href="tercih-robotu.html">Tercih robotu</a><a href="puan-hesaplama.html" aria-current="page">Puan hesaplama</a></nav>
+    <h1>YKS puan hesaplama</h1>
+    <p class="t-lead">Doğru ve yanlış sayılarını yazın. Yaklaşık yerleştirme puanını ve bu puanın 2026’daki başarı sırasını hemen görürsünüz.</p>
+  </div></div>
+  <noscript><div class="wrap"><p class="dipnot">Bu sayfa JavaScript ile çalışır. Tarayıcınızda açtıktan sonra sayfayı yenileyin.</p></div></noscript>
+  <div class="wrap govde puan">
+    <form class="puan__form" data-form>
+      <fieldset class="cipler"><legend>Puan türü</legend><label class="cip"><input type="radio" name="puan" value="SAY" checked><span>Sayısal</span></label><label class="cip"><input type="radio" name="puan" value="EA"><span>Eşit ağırlık</span></label><label class="cip"><input type="radio" name="puan" value="SÖZ"><span>Sözel</span></label><label class="cip"><input type="radio" name="puan" value="DİL"><span>Dil</span></label><label class="cip"><input type="radio" name="puan" value="TYT"><span>Yalnız TYT</span></label></fieldset>
+      <div class="puan__testler" data-testler></div>
+      <div class="puan__okul">
+        <div class="field"><label for="diploma">Diploma notu</label><input id="diploma" name="diploma" type="text" inputmode="decimal" value="85" autocomplete="off" aria-describedby="diploma-hata"><p class="field__error" id="diploma-hata" hidden>50 ile 100 arasında bir not yazın.</p></div>
+        <label class="kutucuk"><input type="checkbox" name="yari"><span>Geçen yıl bir programa yerleştim. Okul puanım yarıya iner.</span></label>
+      </div>
+    </form>
+    <section class="puan__sonuc ground-inverse" aria-labelledby="sonuc-h">
+      <h2 id="sonuc-h" data-tur-ad>Yaklaşık sonuç</h2>
+      <dl aria-live="polite">
+        <div><dt>Yerleştirme puanı</dt><dd class="dev" data-puan>0</dd></div>
+        <div><dt>2026’ya göre başarı sırası</dt><dd class="dev" data-sira>0</dd></div>
+        <div class="kucuk"><dt>Ham puan</dt><dd data-ham>0</dd></div>
+        <div class="kucuk"><dt>Okul puanının katkısı</dt><dd data-okul>0</dd></div>
+      </dl>
+      <a class="btn btn--primary" data-robot href="tercih-robotu.html">Bu sırayla program ara</a>
+    </section>
+    <p class="dipnot puan__not">Sonuç yaklaşıktır. Puanı 2026 sınavının katsayılarına, sırayı 2026 yerleştirme sonuçlarına göre hesaplıyoruz. Her yıl sınavın zorluğu değişir, bu yüzden aynı net başka bir yıl başka bir sıra getirebilir. Dört yanlış bir doğruyu götürür.</p>
+  </div>
+</main>
+<footer class="footer footer--dark ground-inverse alt-sayfa"><div class="wrap"><div class="closing__links">
+      <div class="grid">
+        <div class="span-3"><p class="footer__mark">Nüvera</p></div>
+        <div class="footer__col span-3"><h3>Aileler</h3><ul><li><a href="test.html">Mini test</a></li><li><a href="rapor.html">Örnek rapor</a></li><li><a href="ucretler.html">Ücretler</a></li><li><a href="index.html#sorular">Sorular</a></li></ul></div>
+        <div class="footer__col span-3"><h3>Bölümler</h3><ul><li><a href="bolumler.html">Bütün bölümler</a></li><li><a href="tercih-robotu.html">Tercih robotu</a></li><li><a href="puan-hesaplama.html">Puan hesaplama</a></li></ul></div>
+        <div class="footer__col span-3"><h3>Nüvera</h3><ul><li><a href="index.html#biz">Biz kimiz</a></li><li><a href="okullar.html">Okullar</a></li><li><a href="iletisim.html">İletişim</a></li><li><a href="gizlilik.html">Gizlilik</a></li></ul></div>
+      </div>
+      <div class="footer__legal"><span>&copy; 2026 Nüvera</span></div>
+    </div></div></footer>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="js/puan-hesaplama.js"></script>
+</body>
+</html>

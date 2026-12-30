@@ -1,5 +1,7 @@
 // Mini test: izin, 24 soru, sonuç. Cevaplar yalnız bu değişkenlerde durur: ağ isteği, çerez ve kayıt yoktur.
-import { ALANLAR, ALT, BOLUMLER, SORULAR, CEVAPLAR, alanPuanlari, bolumUyumu } from './veri.js';
+import { ALANLAR, ALT, SORULAR, CEVAPLAR, alanPuanlari } from './veri.js';
+import { LISANS } from './bolumler.js';
+import { yakinBolumler, karsilasan } from './uyum.js';
 import { haritaSVG, haritaBagla } from './harita.js';
 
 const N = SORULAR.length, BEKLE = 280, KORU = 350;
@@ -196,7 +198,7 @@ const EV = {
   doga: ['Bütün gün dışarıda çalışsan günün hangi kısmını en çok severdin?', 'Cevapta hayvanlar mı, toprak mı, yoksa yalnızca açık havada olmak mı geçiyor?'],
   uygulama: ['Elinle yaptığın şeyler içinde en çok hangisi hoşuna gitti?', 'Cevapta alet kullanmak mı, hareket etmek mi, ortaya bir eşya çıkarmak mı öne çıkıyor?'],
 };
-const TUR = { EA: 'Eşit ağırlık puanı', 'SÖZ': 'Sözel puan', SAY: 'Sayısal puan', 'Özel yetenek': 'Özel yetenek sınavı' };
+const TUR = { EA: 'Eşit ağırlık puanı', 'SÖZ': 'Sözel puan', SAY: 'Sayısal puan', 'DİL': 'Dil puanı', 'Özel yetenek': 'Özel yetenek sınavı' };
 const SINIF = {
   8: ['Bölüm seçmek için henüz erken. Bu listeyi merak edilecek bölümler olarak okuyun.', 'Bölüm seçmek için henüz erken. Bu listeyi merak edilecek bölümler olarak oku.'],
   9: ['Alan seçimi konuşulurken puan türlerine birlikte bakın.', 'Alan seçimini düşünürken puan türlerine de bak.'],
@@ -293,9 +295,8 @@ function sonucCiz() {
   const s = coz(), { skor, p, bir, duz, alt } = s, sen = kisi.kendim, d = (o, b) => (sen ? b : o);
   const ad = kacis(kisi.ad), sinif = kisi.sinif === 'Mezun' ? 'Mezun' : `${kisi.sinif}. sınıf`;
   const on = duz ? [] : bir.map((a) => a.id), { say } = tekrar();
-  const hepsi = bolumUyumu(skor), ilk = hepsi.slice(0, 5), sinirPuan = ilk.at(-1).uyum, esit = hepsi.slice(5).filter((b) => b.uyum === sinirPuan);
+  const hepsi = yakinBolumler(skor), ilk = hepsi.slice(0, 5), sinirPuan = ilk.at(-1).uyum, esit = hepsi.slice(5).filter((b) => b.uyum === sinirPuan);
   const kararsiz = say[2], zayif = ilk.filter((b) => b.uyum < 50).length;
-  const disi = BOLUMLER.filter((b) => !hepsi.some((h) => h.ad === b.ad)).map((b) => b.ad);
   const tarih = new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
   const renkNotu = on.length ? `Vurgulanan çizgiler en yüksek puanlı ${on.length > 1 ? 'alanları' : 'alanı'} gösterir.` : 'Öne çıkan bir alan olmadığı için hiçbirini işaretlemedik.';
 
@@ -314,12 +315,12 @@ function sonucCiz() {
       <table class="dagilim"><caption class="sr-only">Cevapların puanı ve kaç kez seçildiği</caption><thead><tr><th scope="col">Cevap</th><th scope="col">Puan</th><th scope="col">Kaç kez</th></tr></thead><tbody>${CEVAPLAR.map((c, i) => `<tr><td>${c}</td><td>${i * 25}</td><td>${say[i]}</td></tr>`).reverse().join('')}</tbody></table>
       ${kararsiz >= 8 ? `<p>“Kararsızım” cevabı ${kararsiz} kez seçildi. Bunun nedeni o işleri henüz tanımamak olabilir.</p>` : ''}`,
       `<ul class="puanlar" style="--satir:${N / 2}">${alt.map((x) => satir(x.ad, x.soru, x.puan, on.includes(x.alan))).join('')}</ul>`)}
-    ${parca('bolum-h', 'En yakın beş bölüm', `<p>Mini test, listemizdeki ${BOLUMLER.length} bölümün ${hepsi.length} tanesini karşılaştırır.${disi.length ? ` Yeterince soru sormadığımız bölümleri listeye almadık: ${disi.join(', ')}.` : ''}</p>
+    ${parca('bolum-h', 'En yakın beş bölüm', `<p>Mini test, ${LISANS.length} lisans bölümünün ${karsilasan(skor)} tanesini karşılaştırır. Kalan bölümler için yeterince soru sormadık. Aynı ilgi alanlarına dayanan bölümleri bir arada gösteriyoruz.</p>
       <p>Uyum, bölümle ilgili iki ya da üç cevabın ortalamasıdır. Bu kadar az cevap kesin bir sayı vermez, bu yüzden yüksek, orta ya da düşük yazıyoruz. Aynı düzeydeki bölümlerin sırasını da kesin ${d('saymayın', 'sayma')}.</p>
       ${zayif ? `<p>${zayif === ilk.length ? 'Beş bölümün de uyumu düşük çıktı. Bu listeyi' : `Listedeki ${zayif === 1 ? 'bir' : SAYI[zayif]} bölümün uyumu düşük çıktı. ${zayif === 1 ? 'Onu' : 'Onları'}`} öneri ${d('saymayın', 'sayma')}.</p>` : ''}
       <p>Uyum, bir bölümü kazanma olasılığını göstermez. ${SINIF[kisi.sinif][sen ? 1 : 0]}</p>`,
       `<ol class="yakin">${ilk.map((b) => `<li><h3>${b.ad}</h3><p class="yakin__uyum"><b>${duzey(b.uyum)}</b>uyum</p><p class="yakin__tur"><span>${TUR[b.puan] ?? b.puan}</span><span>${b.alt.filter((x) => skor[x] != null).length} cevaba dayanıyor</span></p>
-        <p class="yakin__neden">${neden(b, skor)}</p><dl><div><dt>İşin kendisi</dt><dd>${b.is}</dd></div><div><dt>Zorlayabilecek yanı</dt><dd>${b.zor}</dd></div></dl></li>`).join('')}</ol>
+        <p class="yakin__neden">${neden(b, skor)}</p><dl><div><dt>İşin kendisi</dt><dd>${b.is}</dd></div><div><dt>Zorlayabilecek yanı</dt><dd>${b.zor}</dd></div>${b.benzer.length ? `<div><dt>Benzer bölümler</dt><dd>${b.benzer.length > 4 ? `${b.benzer.slice(0, 3).join(', ')} ve ${b.benzer.length - 3} bölüm daha` : liste(b.benzer)}</dd></div>` : ''}</dl><a class="link ekran-only" href="bolum.html?b=${b.id}" target="_blank" rel="noopener">${b.ad} sayfasını aç<span class="sr-only"> (yeni sekmede açılır)</span></a></li>`).join('')}</ol>
       ${esit.length ? `<p class="yakin__esit">${esit.length > 6 ? `${esit.length} bölüm daha son sıradakiyle aynı ortalamayı aldı, bu yüzden son sıradaki bölümü tek başına öne ${d('çıkarmayın', 'çıkarma')}.` : `Son sıradaki bölümle aynı ortalamayı alan ${esit.length} bölüm daha var: ${esit.map((b) => b.ad).join(', ')}. ${esit.length > 1 ? 'Bunlara' : 'Buna'} da ${d('bakabilirsiniz', 'bakabilirsin')}.`}</p>` : ''}`)}
     ${parca('konus-h', d('Evde konuşmak için üç soru', 'Üzerine düşünmek için üç soru'), `<p>${d('Üç soruyu aynı akşam sormayın, uygun bir anı bekleyin. Cevabı düzeltmeden sonuna kadar dinleyin.', 'Bu soruları kendin cevaplayabilir ya da ailenle konuşabilirsin.')}</p>`,
       `<ul class="konus">${p.slice(0, 3).map((a) => `<li><h3>${a.ad} alanı için</h3><p class="de">“${EV[a.id][0]}”</p><p>${EV[a.id][1]}</p></li>`).join('')}</ul>`)}

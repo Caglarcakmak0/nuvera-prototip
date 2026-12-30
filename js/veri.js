@@ -61,7 +61,7 @@ export const SORULAR = [
 ];
 export const CEVAPLAR = ['Hiç istemem', 'Pek istemem', 'Kararsızım', 'İsterim', 'Çok isterim'];
 
-// ad, puan türü, ilgili üç alt alan, günlük iş, zorlayabilecek yanı
+// Cümleleri elle yazılmış 24 bölüm: ad, puan türü, ilgili üç alt alan, günlük iş, zorlayabilecek yanı. Bütün bölümler js/bolumler.js dosyasındadır, bu cümleler oraya buradan geçer.
 export const BOLUMLER = [
   ['Psikoloji', 'EA', ['Sosyal bilimler', 'Sosyal hizmet', 'Yaşam bilimi'], 'İnsan davranışını araştırır ve ölçer.', 'İstatistik dersleri vardır.'],
   ['Rehberlik ve Psikolojik Danışmanlık', 'EA', ['Sosyal bilimler', 'Öğretmenlik', 'Sosyal hizmet'], 'Öğrencilerle birebir görüşür.', 'Her gün başkasının derdini dinlemek yorabilir.'],
@@ -99,11 +99,4 @@ export function alanPuanlari(skor) {
     const v = a.alt.map((x) => skor[x]).filter((x) => x != null);
     return { ...a, puan: v.length ? Math.round(ort(v)) : null };
   }).sort((x, y) => y.puan - x.puan);
-}
-// Bölüm uyumu: bölümün üç ilgili alt alanının ortalaması (en az ikisi ölçülmüş olmalı)
-export function bolumUyumu(skor) {
-  return BOLUMLER.map((b) => {
-    const v = b.alt.map((x) => skor[x]).filter((x) => x != null);
-    return { ...b, uyum: v.length >= 2 ? Math.round(ort(v)) : null };
-  }).filter((b) => b.uyum != null).sort((x, y) => y.uyum - x.uyum);
 }

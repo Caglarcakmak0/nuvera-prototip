@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="tr" data-type="software" data-radius="soft" data-buttons="pill" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Okullar için ilgi testi ve sınıf özeti | Nüvera</title>
+<meta name="description" content="Öğrenciler ilgi testini sınıfta çözer, rehber öğretmen öğrenci raporlarını ve sınıf özetini birlikte okur.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Okullar için ilgi testi">
+<meta property="og:description" content="Öğrenciler ilgi testini sınıfta çözer, rehber öğretmen öğrenci raporlarını ve sınıf özetini birlikte okur.">
+<meta property="og:image" content="https://caglarcakmak0.github.io/nuvera-prototip/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #ffffff; --p-surface: #e4f0e9; --p-ink: #12282e; --p-muted: #455f5d;
+  --p-accent: #125949; --p-accent-ink: #ffffff; --p-action: #125949; --p-action-ink: #ffffff;
+  --p-inv-bg: #125949; --p-inv-surface: #1f6555; --p-inv-ink: #ffffff; --p-inv-muted: #cfe3da;
+  --p-inv-accent: #bdf2d2; --p-inv-accent-ink: #12282e; --p-inv-action: #bdf2d2; --p-inv-action-ink: #12282e;
+  --font-display: "Urbanist", system-ui, sans-serif;
+  --font-text: "Urbanist", system-ui, sans-serif;
+  --display-weight: 500; --display-tracking: -0.03em; --display-tracking-xl: -0.04em;
+}
+</style>
+<link rel="stylesheet" href="css/nuvera.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<link rel="stylesheet" href="css/sayfa.css">
+</head>
+<body>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">İçeriğe geç</a>
+    <a class="nav__logo" href="index.html">Nüvera</a>
+    <nav class="nav__links" aria-label="Ana menü">
+      <div class="nav__item"><a class="nav__link" href="index.html#biz">Biz kimiz</a></div>
+      <div class="nav__item"><a class="nav__link" href="bolumler.html">Bölümler</a></div>
+      <div class="nav__item"><a class="nav__link" href="okullar.html" aria-current="page">Okullar</a></div>
+      <div class="nav__item"><a class="nav__link" href="ucretler.html">Ücretler</a></div>
+      <div class="nav__item"><a class="nav__link" href="iletisim.html">İletişim</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="test.html">Mini testi dene</a></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menü"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+<main id="top">
+  <div class="bas zemin-gok"><div class="wrap ikiye">
+    <div>
+      <h1>Okullar için ilgi testi</h1>
+      <p class="t-lead">Öğrenciler testi sınıfta çözer. Rehber öğretmen her öğrencinin raporunu ve sınıfın özetini birlikte okur.</p>
+      <div class="btn-row"><a class="btn btn--primary" href="iletisim.html?konu=okul">Okulunuz için yazın</a><a class="btn btn--secondary" href="rapor.html">Örnek raporu oku</a></div>
+      <p class="bas__not">Okul uygulamasını tam testle birlikte hazırlıyoruz. Tanışmak isteyen okullar bize şimdiden yazabilir.</p>
+    </div>
+    <div class="ekran sinif" role="img" aria-label="Örnek bir sınıf özeti. 11-B sınıfında 28 öğrenci var. Öğrencilerin en yüksek alanlarına göre dağılımda ilk sırada 7 öğrenciyle İnsan, ikinci sırada 6 öğrenciyle Teknoloji bulunuyor.">
+      <div aria-hidden="true">
+        <div class="ekran__ust"><b>11-B, 28 öğrenci</b><span class="ornek-not">Örnek sınıf</span></div>
+        <p class="sinif__soz">Öğrencilerin en yüksek puanı aldığı alan</p>
+        <ul class="alanlar"><li class="ilk"><span>İnsan</span><i style="--p:100%"></i><b>7</b></li><li><span>Teknoloji</span><i style="--p:86%"></i><b>6</b></li><li><span>Sağlık</span><i style="--p:71%"></i><b>5</b></li><li><span>Yaratıcılık</span><i style="--p:57%"></i><b>4</b></li><li><span>Etki</span><i style="--p:43%"></i><b>3</b></li><li><span>Doğa</span><i style="--p:14%"></i><b>1</b></li><li><span>Düzen</span><i style="--p:14%"></i><b>1</b></li><li><span>El işi</span><i style="--p:14%"></i><b>1</b></li></ul>
+      </div>
+    </div>
+  </div></div>
+  <div class="wrap govde">
+    <section aria-labelledby="adim-h">
+      <h2 id="adim-h">Uygulama dört adımda ilerler</h2>
+      <ol class="adimlar">
+        <li><h3>Veli izni alınır</h3><p>18 yaşından küçük öğrenciler için veliye izin metni gider. İzin gelmeden test açılmaz.</p></li>
+        <li><h3>Öğrenciler testi çözer</h3><p>Test telefonda, tablette ya da okulun bilgisayarında açılır. Bir ders saatine sığacak şekilde hazırlıyoruz.</p></li>
+        <li><h3>Rehber öğretmen sonuçları okur</h3><p>Öğrenci raporlarını tek tek açar. Sınıf özetinde ilgilerin nasıl dağıldığını görür.</p></li>
+        <li><h3>Aile raporu alır</h3><p>Her aileye çocuğunun raporu ulaşır. Rapor, evde konuşmak için sorular ve notlar içerir.</p></li>
+      </ol>
+    </section>
+    <section aria-labelledby="al-h">
+      <h2 id="al-h">Rehberlik servisine kalan belgeler</h2>
+      <ul class="uclu-kart">
+        <li><h3>Öğrenci raporu</h3><p>41 alt alanın puanını, yakın bölümleri ve öğrencinin zorlanabileceği yanları anlatır.</p><a class="link" href="rapor.html">Örnek raporu oku</a></li>
+        <li><h3>Sınıf özeti</h3><p>Hangi alana kaç öğrencinin ilgi duyduğunu gösterir. Meslek tanıtım günlerini buna göre planlayabilirsiniz.</p></li>
+        <li><h3>Bölüm rehberi</h3><p>651 bölümün ne iş yaptığını ve başarı sıralarını açıklar. Bugün herkese açıktır.</p><a class="link" href="bolumler.html">Bölümleri aç</a></li>
+      </ul>
+    </section>
+    <section class="kutu kutu--okul" id="ucret" aria-labelledby="ucret-h">
+      <div>
+        <h2 id="ucret-h">Okulunuzun ücretini hesaplayın</h2>
+        <form class="hesap" data-hesap>
+          <div class="field"><label for="ogrenci">Öğrenci sayısı</label><input id="ogrenci" name="ogrenci" type="text" inputmode="numeric" value="120" autocomplete="off" aria-describedby="ogrenci-hata"><p class="field__error" id="ogrenci-hata" hidden>20 ile 2.000 arasında bir sayı yazın.</p></div>
+          <dl aria-live="polite"><div><dt>Bir öğrencinin ücreti</dt><dd data-birim>540 ₺</dd></div><div><dt>Toplam ücret</dt><dd class="dev" data-toplam>64.800 ₺</dd></div></dl>
+        </form>
+        <a class="btn btn--primary" href="iletisim.html?konu=okul" data-yaz>Bu sayıyla bize yazın</a>
+      </div>
+      <ul class="rows"><li><span class="rows__name">20 ile 99 arası öğrenci</span><span class="rows__value">Öğrenci başına 690 ₺</span></li><li><span class="rows__name">100 ile 299 arası öğrenci</span><span class="rows__value">Öğrenci başına 540 ₺</span></li><li><span class="rows__name">300 ve üstü öğrenci</span><span class="rows__value">Öğrenci başına 420 ₺</span></li></ul>
+    </section>
+    <section class="sss" aria-labelledby="sss-h">
+      <h2 id="sss-h">Okulların soruları</h2>
+      <div class="faq">
+        <div class="faq__item"><h3>Öğrencinin raporunu kim görür?</h3><p>Raporu öğrenci, ailesi ve okulun rehber öğretmeni görür. Sınıf arkadaşları ve öteki öğretmenler görmez.</p></div>
+        <div class="faq__item"><h3>Öğrenci verisi nasıl saklanacak?</h3><p>Saklama süresini ve yerini uygulamadan önce okulla yazılı olarak belirleriz.</p></div>
+        <div class="faq__item"><h3>Test öğrencileri sıralar mı?</h3><p>Hayır, test yalnız ilgiyi ölçer. Başarı ya da yetenek puanı vermez, öğrencileri birbiriyle karşılaştırmaz.</p></div>
+        <div class="faq__item"><h3>Test bilimsel olarak doğrulandı mı?</h3><p>Hayır, Türkiye’deki lise öğrencileriyle bir doğrulama çalışması yapılmadı. Alanlar yayımlanmış bir ilgi modelinden gelir, soruları biz yazdık.</p></div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="footer footer--dark ground-inverse alt-sayfa"><div class="wrap"><div class="closing__links">
+      <div class="grid">
+        <div class="span-3"><p class="footer__mark">Nüvera</p></div>
+        <div class="footer__col span-3"><h3>Aileler</h3><ul><li><a href="test.html">Mini test</a></li><li><a href="rapor.html">Örnek rapor</a></li><li><a href="ucretler.html">Ücretler</a></li><li><a href="index.html#sorular">Sorular</a></li></ul></div>
+        <div class="footer__col span-3"><h3>Bölümler</h3><ul><li><a href="bolumler.html">Bütün bölümler</a></li><li><a href="tercih-robotu.html">Tercih robotu</a></li><li><a href="puan-hesaplama.html">Puan hesaplama</a></li></ul></div>
+        <div class="footer__col span-3"><h3>Nüvera</h3><ul><li><a href="index.html#biz">Biz kimiz</a></li><li><a href="okullar.html">Okullar</a></li><li><a href="iletisim.html">İletişim</a></li><li><a href="gizlilik.html">Gizlilik</a></li></ul></div>
+      </div>
+      <div class="footer__legal"><span>&copy; 2026 Nüvera</span></div>
+    </div></div></footer>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="js/okul-hesap.js"></script>
+</body>
+</html>

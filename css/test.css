@@ -133,6 +133,7 @@ html:not([data-motion="off"]) .tform .field :is(input, select):focus { border-co
 .yakin__tur { display: flex; flex-wrap: wrap; gap: 0 20px; color: var(--muted); }
 .yakin__neden { grid-column: 1 / -1; margin-top: 10px; line-height: 1.6; max-width: 44em; }
 .yakin dl { grid-column: 1 / -1; margin: 12px 0 0; display: grid; gap: 10px 24px; line-height: 1.5; }
+.yakin .link { grid-column: 1 / -1; justify-self: start; margin-top: 8px; }
 .yakin dt { font-size: 14px; color: var(--muted); }
 .yakin dd { margin: 0; }
 .yakin__esit { margin-top: 20px; line-height: 1.6; max-width: 44em; }

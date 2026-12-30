@@ -8,6 +8,9 @@
 html[data-buttons="pill"] .btn--primary::after { content: none; }
 .link::after { content: none; }
 html[data-buttons="pill"] .btn-row > .btn--secondary { text-decoration: none; }
+/* sitede iki düğme rengi var: koyu yeşil ve nane */
+html[data-buttons="pill"] .btn--secondary { background: #bdf2d2; color: #12282e; border-color: transparent; }
+html[data-buttons="pill"] .btn--secondary:is(:hover, :focus-visible) { background: #a5e6bf; border-color: transparent; }
 html:not([data-motion="off"]) .link { background-image: none; text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--ink) 30%, transparent); text-underline-offset: 5px; text-decoration-thickness: 1.5px; transition: text-decoration-color var(--dur) var(--ease); }
 html:not([data-motion="off"]) .link:is(:hover, :focus-visible) { text-decoration-color: var(--accent); color: var(--accent); }
 .nav__link[aria-current="location"]::before { transform: scaleX(1); transform-origin: left; }
