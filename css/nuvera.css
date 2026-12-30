@@ -18,6 +18,10 @@ html:not([data-motion="off"]) .link:is(:hover, :focus-visible) { text-decoration
 :focus-visible { outline-color: var(--ink); }
 /* tablette parmakla: üst menünün adı ve bağlantıları 44 piksel */
 @media (pointer: coarse) { .nav__logo, .nav__link { min-height: 44px; } }
+/* logo: Kristal işareti ve ad. Ölçüler yazı boyuna bağlıdır, dar telefonda birlikte küçülür */
+.nav__logo, .footer__mark { font-weight: 600; letter-spacing: -.03em; gap: .375em; }
+.nav__logo { font-size: clamp(18px, 6.15vw, 24px); }
+.nav__logo .isaret, .footer__mark .isaret { flex: none; width: auto; height: 1.2em; color: var(--accent); }
 .harita { display: block; width: 100%; height: 100%; overflow: visible; }
 .hr-halka { fill: none; stroke: var(--line); stroke-width: 1; }
 .hr-iz { stroke: var(--line); stroke-width: 1; }

@@ -142,7 +142,10 @@ dd { margin: 0; } .puan__sonuc dt { font-size: 16px; color: var(--p-inv-muted); 
 .kurucular.alan-liste li { align-self: start; padding: 24px 0 0; grid-template-columns: 208px minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 4px 28px; } .kurucular li > * { grid-column: 2; } .kurucular img { grid-column: 1; grid-row: 1 / span 3; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px; } .govde .kurucular h3 { font-size: 24px; } .kurucular .kurucular__unvan { font-weight: 600; color: var(--p-accent); margin-bottom: 8px; } .kurucular.alan-liste li p:last-child { font-size: 17px; line-height: 1.55; color: var(--p-ink); max-width: 34em; }
 .ulas { display: grid; gap: 24px; justify-items: start; align-content: start; }
 .alan-liste { margin-top: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--gutter); } .alan-liste li { padding: 20px 0; border-top: 1px solid var(--line); display: grid; gap: 4px; align-content: start; } .alan-liste li p:last-child { font-size: 16px; color: var(--muted); }
-.tek { max-width: 64ch; margin-top: 16px; }
+.tek { max-width: 64ch; margin-top: 16px; } .ikili + .tek { margin-top: 24px; }
+/* yöntem sayfası */
+@media (min-width: 1024px) { .adimlar--uc { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.kaynaklar { margin-top: 32px; display: grid; } .kaynaklar li { padding: 20px 0; border-top: 1px solid var(--line); scroll-margin-top: calc(var(--nav) + 16px); display: grid; gap: 6px; justify-items: start; } .kaynaklar p { max-width: 82ch; font-size: 17px; line-height: 1.5; } .kaynaklar cite { font-style: normal; font-weight: 500; }
 /* bulunamayan sayfa: gökyüzü alt bilgiye kadar iner */
 body:has(.bas--bos) { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; } body > main:has(> .bas--bos) { flex: 1; display: grid; }
 

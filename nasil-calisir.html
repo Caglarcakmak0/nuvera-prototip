@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nasıl çalışır: ilgi testinin adımları ve kaynağı | Nüvera</title>
-<meta name="description" content="İlgi testinin neyi ölçtüğünü, adımlarını ve sekiz ilgi alanının hangi modele dayandığını okuyun.">
+<title>Bilimsel yöntem: ilgi testinin modeli ve kaynakları | Nüvera</title>
+<meta name="description" content="İlgi testinin dayandığı modeli, puanların nasıl hesaplandığını ve bilimsel kaynakları okuyun.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="İlgi testi nasıl çalışır">
-<meta property="og:description" content="İlgi testinin neyi ölçtüğünü, adımlarını ve sekiz ilgi alanının hangi modele dayandığını okuyun.">
+<meta property="og:title" content="Nüvera ilgi testinin bilimsel yöntemi">
+<meta property="og:description" content="İlgi testinin dayandığı modeli, puanların nasıl hesaplandığını ve bilimsel kaynakları okuyun.">
 <meta property="og:image" content="https://caglarcakmak0.github.io/nuvera-prototip/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -44,8 +44,9 @@
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">İçeriğe geç</a>
-    <a class="nav__logo" href="index.html">Nüvera</a>
+    <a class="nav__logo" href="index.html"><svg class="isaret" viewBox="-40 -45 80 90" aria-hidden="true"><path d="M-38 42V-28L-29-43-16-30V42ZM-9.5-27L9.5 3V27L-9.5-3ZM38-42V28L29 43 16 30V-42Z" fill="currentColor" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/></svg>Nüvera</a>
     <nav class="nav__links" aria-label="Ana menü">
+      <div class="nav__item"><a class="nav__link" href="nasil-calisir.html" aria-current="page">Yöntem</a></div>
       <div class="nav__item"><a class="nav__link" href="bolumler.html">Bölümler</a></div>
       <div class="nav__item"><a class="nav__link" href="okullar.html">Okullar</a></div>
       <div class="nav__item"><a class="nav__link" href="ucretler.html">Ücretler</a></div>
@@ -58,19 +59,49 @@
 </header>
 <main id="top">
   <div class="bas zemin-gok"><div class="wrap">
-    <h1>Nasıl çalışır</h1>
-    <p class="t-lead">Test, öğrencinin hangi işleri ne kadar yapmak istediğini sorar. Cevaplar sekiz ilgi alanında puana dönüşür.</p>
+    <h1>Bilimsel yöntemimiz</h1>
+    <p class="t-lead">Test, öğrencinin hangi işleri ne kadar yapmak istediğini sorar. Cevaplar, yayımlanmış bir ilgi modelinin sekiz alanında puana dönüşür.</p>
     <div class="btn-row"><a class="btn btn--primary" href="test.html">Mini testi dene</a><a class="btn btn--secondary" href="rapor.html">Örnek raporu oku</a></div>
   </div></div>
   <div class="wrap govde">
-    <section aria-labelledby="adim-h">
-      <h2 id="adim-h">Mini testin adımları</h2>
-      <ol class="adimlar">
-        <li><h3>Veli izin verir</h3><p>18 yaşından küçük öğrenciler teste velisinin izniyle başlar.</p></li>
-        <li><h3>Öğrenci cevaplar</h3><p>24 soruda bir işi ne kadar yapmak istediğini beş seçenekle belirtir.</p></li>
-        <li><h3>Puanlar hesaplanır</h3><p>Her alan 100 üzerinden puan alır. Bölüm uyumu, bölümle ilgili alt alanların ortalamasıdır.</p></li>
-        <li><h3>Sonuç açılır</h3><p>İlgi haritasını, en yakın beş bölümü ve evde konuşmak için üç soruyu birlikte okursunuz.</p></li>
+    <section aria-labelledby="neden-h">
+      <h2 id="neden-h">Araştırmalarda ilgi</h2>
+      <ul class="uclu-kart">
+        <li><h3>İlgi ve başarı ilişkili</h3><p>60 araştırmayı inceleyen bir çalışma, ilginin okul ve iş başarısıyla ilişkili olduğunu buldu.</p><a class="link" href="#kaynak-2">Nye ve arkadaşları, 2012</a></li>
+        <li><h3>Uyumun ilişkisi daha güçlü</h3><p>Aynı çalışmada kişinin ilgisiyle işi arasındaki uyum, başarıyla ilgi puanından daha güçlü ilişki gösterdi. Biz de bölümle uyuma bakarız.</p><a class="link" href="#kaynak-2">Nye ve arkadaşları, 2012</a></li>
+        <li><h3>İlgi zamanla oturur</h3><p>İlginin kararlılığı, 18 ile 22 yaş arasında belirgin biçimde artıyor. Lisedeki sonucu bir başlangıç olarak okuyun.</p><a class="link" href="#kaynak-3">Low ve arkadaşları, 2005</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="alan-h">
+      <h2 id="alan-h">Sekiz ilgi alanı</h2>
+      <p class="tek">Alanlar SETPOINT ilgi modeline dayanır. Su, Tay, Liao, Zhang ve Rounds’un <a class="link" href="#kaynak-1">2019’da yayımladığı</a> model, 8 alan ve 41 alt alandan oluşur. Araştırmacılar modeli ABD’de 1.464 çalışanla sınadı.</p>
+      <ul class="alan-liste"><li><h3>Sağlık</h3><p>İnsan bedenini anlamak ve iyileştirmekle ilgilidir.</p><p>Yaşam bilimi, Tıp, Sağlık hizmeti</p></li><li><h3>Yaratıcılık</h3><p>Bir fikri yazıya, görüntüye, sese ya da tabağa dönüştürmekle ilgilidir.</p><p>Medya, Tasarım, Müzik, Görsel sanatlar, Sahne sanatları, Yazarlık, Mutfak sanatı</p></li><li><h3>Teknoloji</h3><p>Problem çözmek ve yeni bir şey geliştirmekle ilgilidir.</p><p>Mühendislik, Fizik bilimleri, Bilişim, Matematik ve istatistik</p></li><li><h3>İnsan</h3><p>İnsanı anlamak, öğretmek ve destek olmakla ilgilidir.</p><p>Sosyal bilimler, Beşeri bilimler ve dil, Öğretmenlik, Sosyal hizmet, Din hizmetleri</p></li><li><h3>Düzen</h3><p>Bir kurumun işlerini planlamak ve takip etmekle ilgilidir.</p><p>İnsan kaynakları, Kişisel hizmetler, Muhasebe, Ofis işleri, Finans</p></li><li><h3>Etki</h3><p>İnsanları ikna etmek, yönlendirmek ve savunmakla ilgilidir.</p><p>Yönetim, Girişimcilik, Pazarlama ve reklam, Danışmanlık, Topluluk önünde konuşma, Satış, Politika, Hukuk</p></li><li><h3>Doğa</h3><p>Toprakla, hayvanlarla ve açık havada çalışmakla ilgilidir.</p><p>Tarım, Açık hava işleri, Hayvan bakımı</p></li><li><h3>El işi</h3><p>Alet, makine ve bedenle iş yapmakla ilgilidir.</p><p>Mekanik ve elektronik, Ulaşım ve makine kullanımı, Yapı ve ahşap, Bedensel iş, Spor, Güvenlik ve koruma</p></li></ul>
+    </section>
+    <section aria-labelledby="fark-h">
+      <h2 id="fark-h">Altı tipli modelden farkı</h2>
+      <p class="tek">Birçok ilgi testi, Holland’ın altı tipli modelini kullanır. 2019’daki araştırma iki modeli aynı çalışanlarla karşılaştırdı.</p>
+      <div class="tkap"><table class="fark"><thead><tr><th scope="col">Karşılaştırma</th><th scope="col">Altı tipli model</th><th scope="col">Nüvera’nın dayandığı SETPOINT modeli</th></tr></thead><tbody>
+        <tr><th scope="row">İlk yayın yılı</th><td data-e="Altı tipli model">1959</td><td data-e="SETPOINT modeli">2019</td></tr>
+        <tr><th scope="row">Ana başlıklar</th><td data-e="Altı tipli model">6 tip</td><td data-e="SETPOINT modeli">8 alan</td></tr>
+        <tr><th scope="row">Sağlık, teknoloji ve doğa</th><td data-e="Altı tipli model">Ayrı başlığı yok</td><td data-e="SETPOINT modeli">Üç ayrı alan</td></tr>
+        <tr><th scope="row">Çalışanların meslek grubunu ayırt etme</th><td data-e="Altı tipli model">Daha zayıf</td><td data-e="SETPOINT modeli">Daha güçlü</td></tr>
+      </tbody></table></div>
+    </section>
+    <section aria-labelledby="hesap-h">
+      <h2 id="hesap-h">Puanların hesabı</h2>
+      <ol class="adimlar adimlar--uc">
+        <li><h3>Cevap puana dönüşür</h3><p>“Hiç istemem” 0, “Kararsızım” 50, “Çok isterim” 100 puan alır.</p></li>
+        <li><h3>Alan puanı çıkar</h3><p>Alan puanı, o alandaki cevapların ortalamasıdır. Elif’in İnsan alanındaki üç cevabı 75, 100 ve 75 puan aldı, alan puanı 83 oldu.</p></li>
+        <li><h3>Bölümle uyum bulunur</h3><p>Uyum, bölümle ilgili alt alanların ortalamasıdır. Aynı cevaplar hep aynı sonucu verir.</p></li>
       </ol>
+    </section>
+    <section aria-labelledby="rapor-h">
+      <h2 id="rapor-h">Sonuçta okuduklarınız</h2>
+      <ul class="uclu-kart">
+        <li><h3>Ayrıntılı puan</h3><p>Tam test, 41 alt alanın her birine ayrı puan verir. Mini test 24 alt alana bakar.</p></li>
+        <li><h3>Önerinin nedeni</h3><p>Her bölümün yanında onu yaklaştıran ilgi alanlarını okursunuz.</p></li>
+        <li><h3>Bölümün zor yanı</h3><p>Sonuç, bölümün çocuğunuzu zorlayabilecek yanını da yazar.</p></li>
+      </ul>
     </section>
     <section aria-labelledby="olcer-h">
       <h2 id="olcer-h">Testin ölçtüğü ve ölçmediği</h2>
@@ -78,22 +109,22 @@
         <div class="kutu"><h3>İlgiyi ölçer</h3><p>Öğrencinin bugün hangi işleri yapmak istediğini gösterir. İlgi, lise yıllarında değişebilir.</p></div>
         <div class="kutu kutu--sicak"><h3>Yeteneği ve başarıyı ölçmez</h3><p>Sınav puanını ya da bir bölümü kazanma olasılığını göstermez. Tanı koymaz.</p></div>
       </div>
+      <p class="tek">Soruları uzman psikolojik danışman inceliyor. Türkiye’deki lise öğrencileriyle doğrulama çalışması yapılmadı. Yukarıdaki araştırmalar modeli ve ilgi konusunu inceler, Nüvera testini ölçmez.</p>
     </section>
-    <section aria-labelledby="alan-h">
-      <h2 id="alan-h">Sekiz ilgi alanı</h2>
-      <p class="tek">Alanlar SETPOINT ilgi modeline dayanır. Su, Tay, Liao, Zhang ve Rounds’un 2019’da yayımladığı model, 8 alan ve 41 alt alandan oluşur.</p>
-      <ul class="alan-liste"><li><h3>Sağlık</h3><p>İnsan bedenini anlamak ve iyileştirmekle ilgilidir.</p><p>Yaşam bilimi, Tıp, Sağlık hizmeti</p></li><li><h3>Yaratıcılık</h3><p>Bir fikri yazıya, görüntüye, sese ya da tabağa dönüştürmekle ilgilidir.</p><p>Medya, Tasarım, Müzik, Görsel sanatlar, Sahne sanatları, Yazarlık, Mutfak sanatı</p></li><li><h3>Teknoloji</h3><p>Problem çözmek ve yeni bir şey geliştirmekle ilgilidir.</p><p>Mühendislik, Fizik bilimleri, Bilişim, Matematik ve istatistik</p></li><li><h3>İnsan</h3><p>İnsanı anlamak, öğretmek ve destek olmakla ilgilidir.</p><p>Sosyal bilimler, Beşeri bilimler ve dil, Öğretmenlik, Sosyal hizmet, Din hizmetleri</p></li><li><h3>Düzen</h3><p>Bir kurumun işlerini planlamak ve takip etmekle ilgilidir.</p><p>İnsan kaynakları, Kişisel hizmetler, Muhasebe, Ofis işleri, Finans</p></li><li><h3>Etki</h3><p>İnsanları ikna etmek, yönlendirmek ve savunmakla ilgilidir.</p><p>Yönetim, Girişimcilik, Pazarlama ve reklam, Danışmanlık, Topluluk önünde konuşma, Satış, Politika, Hukuk</p></li><li><h3>Doğa</h3><p>Toprakla, hayvanlarla ve açık havada çalışmakla ilgilidir.</p><p>Tarım, Açık hava işleri, Hayvan bakımı</p></li><li><h3>El işi</h3><p>Alet, makine ve bedenle iş yapmakla ilgilidir.</p><p>Mekanik ve elektronik, Ulaşım ve makine kullanımı, Yapı ve ahşap, Bedensel iş, Spor, Güvenlik ve koruma</p></li></ul>
-    </section>
-    <section aria-labelledby="durum-h">
-      <h2 id="durum-h">Sorular ve doğrulama</h2>
-      <p class="tek">Soruları uzman psikolojik danışman inceliyor. Türkiye’deki lise öğrencileriyle doğrulama çalışması yapılmadı.</p>
+    <section aria-labelledby="kaynak-h">
+      <h2 id="kaynak-h">Kaynaklar</h2>
+      <ol class="kaynaklar">
+        <li id="kaynak-1"><p>Su, R., Tay, L., Liao, H. Y., Zhang, Q. ve Rounds, J. (2019). <cite lang="en">Toward a dimensional model of vocational interests.</cite> <span lang="en">Journal of Applied Psychology</span>, 104(5), 690-714.</p><a class="link" href="https://doi.org/10.1037/apl0000373" rel="noopener">Su ve arkadaşlarının makalesini aç</a></li>
+        <li id="kaynak-2"><p>Nye, C. D., Su, R., Rounds, J. ve Drasgow, F. (2012). <cite lang="en">Vocational interests and performance: A quantitative summary of over 60 years of research.</cite> <span lang="en">Perspectives on Psychological Science</span>, 7(4), 384-403.</p><a class="link" href="https://doi.org/10.1177/1745691612449021" rel="noopener">Nye ve arkadaşlarının makalesini aç</a></li>
+        <li id="kaynak-3"><p>Low, K. S. D., Yoon, M., Roberts, B. W. ve Rounds, J. (2005). <cite lang="en">The stability of vocational interests from early adolescence to middle adulthood.</cite> <span lang="en">Psychological Bulletin</span>, 131(5), 713-737.</p><a class="link" href="https://doi.org/10.1037/0033-2909.131.5.713" rel="noopener">Low ve arkadaşlarının makalesini aç</a></li>
+      </ol>
     </section>
   </div>
 </main>
 <footer class="footer footer--dark ground-inverse alt-sayfa"><div class="wrap"><div class="closing__links">
       <div class="grid">
-        <div class="span-3"><p class="footer__mark">Nüvera</p></div>
-        <div class="footer__col span-3"><h3>Aileler</h3><ul><li><a href="test.html">Mini test</a></li><li><a href="nasil-calisir.html">Nasıl çalışır</a></li><li><a href="rapor.html">Örnek rapor</a></li><li><a href="ucretler.html">Ücretler</a></li><li><a href="sss.html">Sık sorulan sorular</a></li></ul></div>
+        <div class="span-3"><p class="footer__mark"><svg class="isaret" viewBox="-40 -45 80 90" aria-hidden="true"><path d="M-38 42V-28L-29-43-16-30V42ZM-9.5-27L9.5 3V27L-9.5-3ZM38-42V28L29 43 16 30V-42Z" fill="currentColor" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/></svg>Nüvera</p></div>
+        <div class="footer__col span-3"><h3>Aileler</h3><ul><li><a href="test.html">Mini test</a></li><li><a href="nasil-calisir.html">Yöntem</a></li><li><a href="rapor.html">Örnek rapor</a></li><li><a href="ucretler.html">Ücretler</a></li><li><a href="sss.html">Sık sorulan sorular</a></li></ul></div>
         <div class="footer__col span-3"><h3>Bölümler</h3><ul><li><a href="bolumler.html">Bütün bölümler</a></li><li><a href="tercih-robotu.html">Tercih robotu</a></li><li><a href="puan-hesaplama.html">Puan hesaplama</a></li></ul></div>
         <div class="footer__col span-3"><h3>Nüvera</h3><ul><li><a href="hakkimizda.html">Hakkımızda</a></li><li><a href="okullar.html">Okullar</a></li><li><a href="iletisim.html">İletişim</a></li></ul></div>
       </div>
