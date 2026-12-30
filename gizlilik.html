@@ -33,14 +33,7 @@
 <link rel="stylesheet" href="css/nuvera.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
-<style>
-  .metin { max-width: 680px; padding-block: 136px 96px; }
-  .metin h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.12; margin: 0 0 24px; }
-  .metin h2 { font-size: 24px; line-height: 1.3; margin: 40px 0 10px; }
-  .metin p { font-size: 17px; line-height: 1.65; margin: 0 0 12px; }
-  .metin .btn-row { margin-top: 40px; }
-  @media (max-width: 639px) { .metin { padding-block: 96px 64px; } }
-</style>
+<link rel="stylesheet" href="css/sayfa.css">
 </head>
 <body>
 <header class="nav nav--centre">
@@ -51,6 +44,7 @@
       <div class="nav__item"><a class="nav__link" href="bolumler.html">Bölümler</a></div>
       <div class="nav__item"><a class="nav__link" href="okullar.html">Okullar</a></div>
       <div class="nav__item"><a class="nav__link" href="ucretler.html">Ücretler</a></div>
+      <div class="nav__item"><a class="nav__link" href="hakkimizda.html">Hakkımızda</a></div>
       <div class="nav__item"><a class="nav__link" href="iletisim.html">İletişim</a></div>
     </nav>
     <div class="nav__actions"><a class="btn btn--primary" href="test.html">Mini testi dene</a></div>
@@ -60,24 +54,34 @@
 <main id="top">
   <div class="wrap"><article class="metin">
     <h1>Gizlilik</h1>
-    <p>Bu metin mini test, tercih robotu, puan hesaplama ve iletişim formu için geçerlidir. Tam test ve okul uygulaması için ayrı bir gizlilik metni yayımlayacağız.</p>
+    <p>Bu metin mini test, tercih robotu, puan hesaplama ve iletişim formu için geçerlidir. Haklarınızı <a class="link" href="kvkk.html">KVKK aydınlatma metninde</a> okuyabilirsiniz.</p>
     <h2>Mini test cevapları</h2>
-    <p>Çocuğunuzun cevapları, yazdığınız ad ve seçtiğiniz sınıf yalnızca açık olan sayfada durur. Hiçbirini sunucuya göndermiyor, cihazınıza da kaydetmiyoruz. Sayfayı kapattığınızda hepsi silinir.</p>
+    <p>Cevaplar, ad ve sınıf yalnızca açık olan sayfada durur. Sunucuya gönderilmez, cihazınıza kaydedilmez ve sayfayı kapattığınızda silinir.</p>
     <h2>Yazdırdığınız sonuç</h2>
-    <p>Sonucu yazdırırsanız ya da PDF olarak kaydederseniz o kopya sizde kalır. Kiminle paylaşacağınıza siz karar verirsiniz.</p>
+    <p>Yazdırdığınız ya da PDF olarak kaydettiğiniz sonuç yalnızca sizde kalır.</p>
     <h2>Tercih listesi ve puan hesaplama</h2>
-    <p>Tercih robotunda eklediğiniz programlar yalnız sizin tarayıcınızda saklanır. Listeyi boşalttığınızda silinir. Puan hesaplama sayfasına yazdığınız netleri hiçbir yere kaydetmiyoruz.</p>
+    <p>Tercih listeniz yalnızca kendi tarayıcınızda saklanır ve listeyi boşalttığınızda silinir. Puan hesaplama sayfasına yazdığınız netler kaydedilmez.</p>
     <h2>İletişim formu</h2>
-    <p>Form, yazdıklarınızı kendi e-posta uygulamanızda hazırlar. Siz göndermeden bize hiçbir bilgi ulaşmaz.</p>
+    <p>Form, mesajınızı kendi e-posta uygulamanızda hazırlar. Siz göndermeden bize hiçbir bilgi ulaşmaz.</p>
+    <h2 id="cerezler">Çerezler</h2>
+    <p>Bu site çerez kullanmaz ve ziyaretleri ölçen bir araç içermez.</p>
     <h2>Google Fonts ve GitHub Pages</h2>
-    <p>Sayfadaki yazı tipleri Google Fonts’tan yüklenir. Bu sırada Google, IP adresinizi görür.</p>
-    <p>Bu site GitHub Pages üzerinden yayımlanıyor. GitHub, güvenlik için ziyaretçilerin IP adresini kaydeder.</p>
-    <p>Test cevapları Google ve GitHub ile paylaşılmaz.</p>
+    <p>Yazı tipleri Google Fonts’tan yüklenir, bu sırada Google IP adresinizi görür.</p>
+    <p>Site GitHub Pages üzerinden yayımlanır. GitHub, güvenlik için ziyaretçilerin IP adresini kaydeder.</p>
     <h2>18 yaşından küçük öğrenciler</h2>
-    <p>Mini test, 18 yaşından küçük öğrenciler için velinin onayıyla açılır. İzin seçeneğini velinin işaretlemesi gerekir. 18 yaşını doldurmuş öğrenciler testi kendileri başlatabilir.</p>
+    <p>Mini test, 18 yaşından küçük öğrenciler için velinin izniyle açılır ve izin seçeneğini veli işaretler. 18 yaşını doldurmuş öğrenciler testi kendileri başlatabilir.</p>
     <div class="btn-row"><a class="btn btn--primary" href="test.html">Mini testi dene</a><a class="btn btn--secondary" href="index.html">Ana sayfaya dön</a></div>
   </article></div>
 </main>
+<footer class="footer footer--dark ground-inverse alt-sayfa"><div class="wrap"><div class="closing__links">
+      <div class="grid">
+        <div class="span-3"><p class="footer__mark">Nüvera</p></div>
+        <div class="footer__col span-3"><h3>Aileler</h3><ul><li><a href="test.html">Mini test</a></li><li><a href="nasil-calisir.html">Nasıl çalışır</a></li><li><a href="rapor.html">Örnek rapor</a></li><li><a href="ucretler.html">Ücretler</a></li><li><a href="sss.html">Sık sorulan sorular</a></li></ul></div>
+        <div class="footer__col span-3"><h3>Bölümler</h3><ul><li><a href="bolumler.html">Bütün bölümler</a></li><li><a href="tercih-robotu.html">Tercih robotu</a></li><li><a href="puan-hesaplama.html">Puan hesaplama</a></li></ul></div>
+        <div class="footer__col span-3"><h3>Nüvera</h3><ul><li><a href="hakkimizda.html">Hakkımızda</a></li><li><a href="okullar.html">Okullar</a></li><li><a href="iletisim.html">İletişim</a></li></ul></div>
+      </div>
+      <div class="footer__legal"><span>&copy; 2026 Nüvera</span><ul class="yasal"><li><a href="gizlilik.html">Gizlilik</a></li><li><a href="kvkk.html">KVKK aydınlatma metni</a></li><li><a href="kullanim-sartlari.html">Kullanım şartları</a></li></ul></div>
+    </div></div></footer>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>

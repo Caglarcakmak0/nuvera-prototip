@@ -89,7 +89,6 @@ main #sonuc.is-live[data-moment] > .wrap { flex: none; align-content: start; pad
 .rapor__metin p { margin-top: 4px; font-size: 18px; line-height: 1.5; }
 .rapor .alanlar { gap: 10px; } .rapor .alanlar li { grid-template-columns: 11em minmax(0, 1fr) 2em; }
 .rapor__aile p { margin-top: 8px; font: 500 38px/1.15 var(--font-display); letter-spacing: -.03em; text-wrap: balance; }
-#rapor .rapor__model { font-size: 16px; color: var(--muted); }
 
 /* sorular */
 .wrap.sorular { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr; gap: var(--gutter); }
@@ -99,7 +98,7 @@ main #sonuc.is-live[data-moment] > .wrap { flex: none; align-content: start; pad
 .olcek b { display: block; margin-top: 4px; font: 500 28px/1.2 var(--font-display); letter-spacing: -.025em; }
 .olcek .ince { font-size: 16px; color: var(--p-muted); }
 .olcek .cevaplar { grid-auto-rows: 1fr; }
-#sorular .faq { display: grid; }
+#sorular .faq { display: grid; } #sorular .faq__hepsi { padding-top: 20px; } #sorular .faq__item .link { display: inline; min-height: 0; }
 @media (min-width: 1024px) { #sorular .faq > .faq__item { padding: 34px 0 24px; align-content: start; } #sorular .faq > .faq__item:first-child { padding-top: 0; } #sorular .faq p { font-size: 18px; } }
 
 /* kapanış */
@@ -221,7 +220,7 @@ main #sonuc.is-live[data-moment] > .wrap { flex: none; align-content: start; pad
 @media (max-width: 639px) { .ucretler .t-stat { font-size: 30px; } }
 /* telefonda bir bölümün sonunda sıradaki bölümün başlığı görünmez */
 @media (max-width: 639px) {
-  #sonuc .mo-pc__steps { gap: 99px; } #sonuc .parca:not(.parca--soz) { padding-block: 34px; }
-  #rapor .rapor__sag { gap: 24px; } #bolumler .rehber { gap: 48px; } #bolumler .rehber__yol a { padding-block: 22px; }
+  #sonuc .mo-pc__steps { gap: 113px; } #sonuc .parca:not(.parca--soz) { padding-block: 34px; }
+  #rapor .rapor__sag { gap: 24px; } #bolumler .rehber { gap: 60px; } #bolumler .rehber__yol a { padding-block: 26px; }
   #ucretler .ucretler { row-gap: 12px; } #ucretler .card { padding: 16px 20px; } #ucretler .checks { padding-top: 10px; } #ucretler .ucret-alan { gap: 12px; }
 }

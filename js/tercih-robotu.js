@@ -26,7 +26,7 @@ function ciz() {
 }
 function listemCiz() {
   const bos = !listem.length;
-  $('[data-listem-soz]').textContent = bos ? 'Listeniz şimdilik boş. Bir programın yanındaki Ekle düğmesine basın.' : `Listenizde ${listem.length} program var. Sırayı oklarla değiştirebilirsiniz.`;
+  $('[data-listem-soz]').textContent = bos ? 'Program eklemek için Ekle düğmesine basın.' : `Listenizde ${listem.length} program var. Sırayı oklarla değiştirebilirsiniz.`;
   $('[data-listem-dugme]').hidden = bos;
   $('[data-listem]').replaceChildren(...listem.map((x, i) => el('li', {}, el('div', {}, el('strong', {}, x.ad), el('span', {}, `${x.uni}, ${x.il}${x.ek ? `, ${x.ek}` : ''}`), el('span', { class: 'muted' }, `ÖSYM kodu ${x.kod}, 2026 sırası ${say(x.s26)}`)), el('div', { class: 'oklar' },
     el('button', { type: 'button', 'data-tasi': -1, 'data-i': i, disabled: i === 0, 'aria-label': `${x.ad} yukarı taşı` }, '↑'), el('button', { type: 'button', 'data-tasi': 1, 'data-i': i, disabled: i === listem.length - 1, 'aria-label': `${x.ad} aşağı taşı` }, '↓'), el('button', { type: 'button', 'data-cikar': i, 'aria-label': `${x.ad} listeden çıkar` }, 'Çıkar')))));

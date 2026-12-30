@@ -1,8 +1,8 @@
 // Bütün ücretler burada durur. Sayfalar ve hesaplayıcı buradan okur.
 export const AILE = [
-  { id: 'mini', ad: 'Mini test', ucret: 0, kime: 'İlk fikri edinmek isteyen aileler için.', var: ['24 soru', 'Sekiz alanın puanı', 'En yakın beş bölüm', 'Evde konuşmak için üç soru'], dugme: ['Mini testi dene', 'test.html'] },
-  { id: 'rapor', ad: 'Tam test ve rapor', ucret: 1450, kime: 'Bölüm seçimini konuşan aileler için.', var: ['41 alt alanın puanı', 'Kişilik ve ders çalışma bölümleri', 'Yakın bölümlerin ayrıntısı', 'Aileye yazılmış notlar'], dugme: ['Bilgi isteyin', 'iletisim.html?konu=rapor'] },
-  { id: 'gorusme', ad: 'Rapor ve görüşme', ucret: 3250, kime: 'Sonucu uzmana sormak isteyenler için.', var: ['Tam test ve raporun hepsi', 'Uzman psikolojik danışmanla görüşme', 'Çevrim içi, 40 dakika', 'Görüşmeden sonra yazılı özet'], dugme: ['Bilgi isteyin', 'iletisim.html?konu=gorusme'] },
+  { id: 'mini', ad: 'Mini test', ucret: 0, kime: 'İlgi alanları hakkında ilk fikri verir.', var: ['24 soru', 'Sekiz alanın puanı', 'En yakın beş bölüm', 'Evde konuşmak için üç soru'], dugme: ['Mini testi dene', 'test.html'] },
+  { id: 'rapor', ad: 'Tam test ve rapor', ucret: 1450, kime: 'Bölüm seçimi için ayrıntılı bilgi verir.', var: ['41 alt alanın puanı', 'Kişilik ve ders çalışma bölümleri', 'Yakın bölümlerin ayrıntısı', 'Aileye notlar'], dugme: ['Bilgi isteyin', 'iletisim.html?konu=rapor'] },
+  { id: 'gorusme', ad: 'Rapor ve görüşme', ucret: 3250, kime: 'Sonucu uzmanla birlikte okursunuz.', var: ['Tam test ve rapor', 'Uzman psikolojik danışmanla görüşme', 'Çevrim içi, 40 dakika', 'Görüşmeden sonra yazılı özet'], dugme: ['Bilgi isteyin', 'iletisim.html?konu=gorusme'] },
 ];
 // öğrenci sayısına göre bir öğrencinin ücreti
 export const OKUL = [

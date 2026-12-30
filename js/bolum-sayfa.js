@@ -26,7 +26,7 @@ if (!b) {
   const ciz = () => {
     const l = hepsi.filter((p) => (!form.il.value || p.il === form.il.value) && (!form.tur.value || p.tur === form.tur.value));
     $('[data-satir]').replaceChildren(...l.slice(0, acik).map((p) => el('tr', {}, el('th', { scope: 'row' }, el('strong', {}, p.uni), p.ek ? el('span', {}, p.ek) : null), el('td', { 'data-e': 'İl' }, p.il), el('td', { class: 'sayi', 'data-e': '2026 sırası' }, cizgi(p.s26)), el('td', { class: 'sayi', 'data-e': '2025 sırası' }, cizgi(p.s25)), el('td', { class: 'sayi', 'data-e': '2026 taban puanı' }, p.puan ? p.puan.toLocaleString('tr-TR', { minimumFractionDigits: 2 }) : '–'))));
-    $('[data-say]').textContent = l.length ? `${l.length} program listeleniyor. En iyi sırayla dolan program önce gelir.` : 'Bu seçimlere uyan program bulunamadı.';
+    $('[data-say]').textContent = l.length ? `${l.length} program listeleniyor.` : 'Bu seçimlere uyan program bulunamadı.';
     daha.hidden = l.length <= acik;
   };
   form.addEventListener('change', () => { acik = SAYFA; ciz(); });

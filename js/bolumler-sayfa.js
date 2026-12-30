@@ -16,7 +16,7 @@ function ciz() {
   const goster = new Set(l.slice(0, acik));
   hepsi.forEach((b) => { b.e.hidden = !goster.has(b); });
   liste.append(...l.map((b) => b.e));
-  $('[data-say]').textContent = l.length === hepsi.length ? `${l.length} bölüm listeleniyor. En çok programı olan bölümler önce gelir.` : `${l.length} bölüm bulundu.${alan.length ? ' Seçtiğiniz alana en yakın bölümler önce gelir.' : ''}`;
+  $('[data-say]').textContent = l.length === hepsi.length ? `${l.length} bölüm listeleniyor.` : `${l.length} bölüm bulundu.${alan.length ? ' Seçtiğiniz alana en yakın bölümler önce gelir.' : ''}`;
   $('[data-bos]').hidden = l.length > 0; daha.hidden = l.length <= acik;
 }
 const adres = new URLSearchParams(location.search);

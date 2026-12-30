@@ -60,5 +60,7 @@ html:not([data-motion="off"]) .link:is(:hover, :focus-visible) { text-decoration
 .blm strong { font-weight: 500; font-size: 17px; } .blm b { font-weight: 500; font-variant-numeric: tabular-nums; }
 .blm p { margin: 0; grid-column: 1 / -1; font-size: 15px; line-height: 1.5; }
 .blm .muted { font-weight: 400; }
+/* alt bilgide yasal metinler yan yana durur */
+.footer .yasal { display: flex; flex-wrap: wrap; gap: 0 var(--s-6); margin: 0; padding: 0; list-style: none; font-size: inherit; }
 /* üst menü her sayfada beyazdır */
 .nav { --bg: #ffffff; background: #ffffff; }
