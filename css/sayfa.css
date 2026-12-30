@@ -139,7 +139,7 @@ dd { margin: 0; } .puan__sonuc dt { font-size: 16px; color: var(--p-inv-muted); 
 /* soruların altındaki bağlantı, hakkımızda, nasıl çalışır */
 .faq__hepsi { padding-top: 20px; }
 .ikili--ic { margin-top: 32px; } .ikili--ic .kutu { gap: 10px; align-items: flex-start; } .govde .ikili--ic .kutu h3 { margin: 0; font-size: 20px; } .ikili--ic .kutu .link { margin-top: auto; padding-top: 8px; }
-.kurucular { margin-top: 24px; } .kurucular > div { padding: 16px 0; border-top: 1px solid var(--line); } .kurucular dt { font-size: 20px; font-weight: 600; } .kurucular dd { color: var(--muted); }
+.kurucular.alan-liste li { align-self: start; padding: 24px 0 0; grid-template-columns: 208px minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 4px 28px; } .kurucular li > * { grid-column: 2; } .kurucular img { grid-column: 1; grid-row: 1 / span 3; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px; } .govde .kurucular h3 { font-size: 24px; } .kurucular .kurucular__unvan { font-weight: 600; color: var(--p-accent); margin-bottom: 8px; } .kurucular.alan-liste li p:last-child { font-size: 17px; line-height: 1.55; color: var(--p-ink); max-width: 34em; }
 .ulas { display: grid; gap: 24px; justify-items: start; align-content: start; }
 .alan-liste { margin-top: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--gutter); } .alan-liste li { padding: 20px 0; border-top: 1px solid var(--line); display: grid; gap: 4px; align-content: start; } .alan-liste li p:last-child { font-size: 16px; color: var(--muted); }
 .tek { max-width: 64ch; margin-top: 16px; }
@@ -160,6 +160,7 @@ body:has(.bas--bos) { min-height: 100vh; min-height: 100svh; display: flex; flex
 .kisa { margin-top: 32px; display: grid; } .kisa li { padding: 18px 0; border-top: 1px solid rgb(18 40 46 / .18); } .kisa h2 { font: 600 18px/1.35 var(--font-text); letter-spacing: 0; } .kisa p { margin-top: 4px; font-size: 17px; }
 .iform { padding: 32px; border-radius: var(--r-lg); background: #fff; --bg: #fff; } .iform > .field--full, .iform > .btn-row { grid-column: 1 / -1; } .iform__not { font-size: 15px; color: var(--muted); } .iform .btn { width: 100%; }
 
+@media (max-width: 1279px) { .kurucular.alan-liste li { grid-template-columns: 112px minmax(0, 1fr); grid-template-rows: 1fr auto auto; gap: 4px 20px; } .kurucular img { grid-row: 1 / span 2; } .kurucular h3 { align-self: end; } .kurucular .kurucular__unvan { align-self: start; margin-bottom: 0; } .kurucular li p:last-child { grid-column: 1 / -1; margin-top: 12px; } }
 @media (max-width: 1279px) { .suz__satir { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 1023px) {
   .bliste { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -175,6 +176,7 @@ body:has(.bas--bos) { min-height: 100vh; min-height: 100svh; display: flex; flex
   .arac { gap: 0 18px; margin-bottom: 12px; font-size: 15px; } .suz { margin-top: 24px; }
   .cip span { padding: 0 14px; font-size: 15px; }
   .govde { padding-top: 32px; } .govde:has(> section + section) { gap: 56px; }
+  .kurucular { gap: 40px; }
   .bliste, .ikili, .alan-liste, .suz__satir, .adimlar, .uclu-kart, .puan__okul, .hesap { grid-template-columns: minmax(0, 1fr); }
   .metin { padding-block: 96px 64px; }
   .kutu, .kutu--okul, .listem, .iform, .ekran, .puan__sonuc, .uclu-kart li { padding: 24px 20px; } .grup { padding: 24px 20px; }
